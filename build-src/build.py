@@ -60,16 +60,19 @@ def src_label(p):
     s=SRC[p['src']]
     loc=f' · <a href="{s["local"]}">備份</a>' if s['local'] else ''
     return f'<span class="tag">{html.escape(s["label"])}｜第 {html.escape(p["q"])} 題</span> <a href="{html.escape(s["url"])}">原卷</a>{loc}'
+import re as _re
+_MATH=_re.compile(r'(\\\(.*?\\\)|\\\[.*?\\\])',_re.S)
+def esc(t): return _MATH.sub(lambda m:m.group(0).replace('&','&amp;').replace('<','&lt;').replace('>','&gt;'),t)
 def render(p):
-    sol="".join(f"<p>{x}</p>" for x in p['sol'])
+    sol="".join(f"<p>{esc(x)}</p>" for x in p['sol'])
     return f'''<article class="prob" id="{p['id']}"><div class="meta"><span class="tag pid">{p['id']}</span><span class="tag d-{p['diff']}">{p['diff']}</span>{src_label(p)} <span class="tag">{html.escape(TN[p['topic']])}</span></div>
-<div class="stmt">{p['stmt']}</div><details><summary>詳解</summary>{sol}</details></article>'''
+<div class="stmt">{esc(p['stmt'])}</div><details><summary>詳解</summary>{sol}</details></article>'''
 def link(i): return f'<a href="{LOC[i]}#{i}">{i}</a>'
 def kblock(t):
     out=""
     for h,c,refs in K[t]:
         r=('<div class="refs">用到的題目：'+"".join(link(i) for i in refs)+'</div>') if refs else ''
-        out+=f'<div class="kbox"><h4>{h}</h4><div>{c}</div>{r}</div>'
+        out+=f'<div class="kbox"><h4>{esc(h)}</h4><div>{esc(c)}</div>{r}</div>'
     return out
 def yearkey(p):
     return (SRC[p['src']]['year'], p['id']) if p['src'] else ('',p['id'])
