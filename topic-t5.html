@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>積分應用與微分方程｜清華丙組微積分筆記</title><meta name="description" content="積分應用與微分方程：清華生醫院丙組微積分考古題詳解與相關定理">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
+body{
+  margin:0;
+  background:#0d1117;
+  color:#e6edf3;
+  font-family:"Noto Sans CJK TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  font-size:18px;
+  line-height:1.95;
+}
+button,input,select{font:inherit;color:inherit;border:1px solid #30363d;border-radius:7px;background:#161b22}
+button{padding:8px 13px;cursor:pointer}button:hover{background:#21262d}button.active{background:#238636;color:#fff;border-color:#238636}
+a{color:#5eead4;overflow-wrap:anywhere}
+a:hover{color:#99f6e4}
+.topnav{position:sticky;top:0;z-index:20;background:#010409;border-bottom:1px solid #30363d;padding:12px 28px 14px}
+.topnav .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.topnav .brand{min-width:10em}
+.topnav .kicker{font-size:12px;letter-spacing:.11em;color:#3ee089;margin:0 0 2px}
+.topnav .brand strong{display:block;font-size:18px;color:#e6edf3;font-weight:700;line-height:1.4}
+.topnav .groups{flex:1;display:flex;flex-direction:column;gap:7px}
+.topnav .group{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.topnav .glabel{font-size:12px;color:#8b9bab;margin-right:4px;min-width:3.2em}
+.topnav a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:20px;padding:4px 11px;background:#161b22;color:#5eead4}
+.topnav a:hover{background:#21262d;border-color:#3ee089;color:#99f6e4}
+.topnav a.current{background:#238636;color:#fff;border-color:#238636}
+.topnav .ext{margin-left:auto}
+main{padding:28px 48px 72px;max-width:1180px;margin:0 auto}
+header{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px 28px 22px;margin-bottom:28px}
+header h1{font-size:28px;line-height:1.5;margin:8px 0 10px;color:#f0f6fc}
+.kicker{font-size:13px;letter-spacing:.11em;color:#3ee089}
+.status{font-size:13px;color:#8b9bab}
+.page h2{font-size:27px;color:#3ee089;line-height:1.6;margin:40px 0 18px;padding-top:8px}
+.page h3{font-size:21px;line-height:1.7;border-left:4px solid #3ee089;padding-left:13px;margin:32px 0 16px;color:#f0f6fc}
+.page p{margin:16px 0 22px}.page strong{color:#7ee0a3}
+code,kbd,samp{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK TC",monospace;
+  font-size:.9em;
+  background:#010409;
+  color:#7ee0a3;
+  border:1px solid #30363d;
+  border-radius:5px;
+  padding:.1em .4em;
+}
+.page table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.8;margin:20px 0;background:#161b22;color:#e6edf3}
+.page th{background:#1c2a22;text-align:left;color:#7ee0a3;font-weight:650}
+.page th,.page td{padding:10px 12px;border:1px solid #30363d;vertical-align:top}
+.page tbody tr:nth-child(even) td{background:#12181f}
+.page tbody tr:hover td{background:#1a2330}
+.page ul,.page ol{padding-left:26px}.page li{margin:10px 0}
+.sectionnav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 22px}
+.sectionnav a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:20px;padding:4px 11px;background:#161b22;color:#5eead4}
+.sectionnav a:hover{background:#21262d}
+.tag{display:inline-block;font-size:12px;line-height:1;border-radius:10px;padding:3px 7px;margin:0 3px 2px 0;white-space:nowrap}
+.tag-f{background:#1a3d2e;color:#7ee0a3}.tag-l{background:#3d3416;color:#f0d48a}.tag-v{background:#163042;color:#9cd7f0}
+.callout{background:#161b22;border-left:3px solid #3ee089;padding:12px 18px;margin:20px 0;color:#e6edf3}
+.filter{width:100%;max-width:420px;padding:8px 10px;font-size:16px;margin:8px 0 16px}
+.barwrap{margin:8px 0 18px}.barrow{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.track{background:#21262d;border-radius:4px;height:16px;overflow:hidden;display:flex}
+.seg{height:100%}.seg-f{background:#238636}.seg-l{background:#3ee089}.seg-v{background:#58a6ff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:8px 0 28px}
+a.card, .card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#161b22;border:1px solid #30363d;border-radius:12px;text-decoration:none;color:inherit}
+a.card:hover{background:#1c2330;border-color:#3ee089}
+.card .ck{font-size:12px;letter-spacing:.08em;color:#8b9bab}
+.card h3{margin:0;font-size:20px;color:#f0f6fc;border:0;padding:0}
+.card p{margin:0;font-size:15px;color:#c9d1d9}
+footer.site{margin-top:40px;padding-top:16px;border-top:1px solid #30363d;font-size:14px;color:#8b9bab}
+@media(max-width:900px){
+.topnav{padding:10px 16px}main{padding:20px 16px 56px}
+body{font-size:17px}.page h2{font-size:24px}.page h3{font-size:20px}
+.page table{display:block;overflow-x:auto;font-size:14px}.page th,.page td{min-width:110px;padding:10px}
+header h1{font-size:24px}.cards{grid-template-columns:1fr}
+.topnav .ext{margin-left:0}
+}
+@media print{
+.topnav,.filter,.sectionnav{display:none!important}
+main{padding:0;max-width:none}body{background:#fff;color:#111;font-size:11pt}
+a{color:#0645ad}.page h2,.page h3,header h1,.kicker,.topnav .kicker{color:#111}
+.page table{display:table;font-size:9pt;background:#fff;color:#111}a.card{break-inside:avoid}
+.page th,.page td{border-color:#ccc}.page th{background:#eee;color:#111}
+}
+
+/* ---- v3: details, toc, sources, footer ---- */
+details{margin:10px 0}
+details>summary{cursor:pointer;font-weight:600;color:#e6edf3;padding:8px 12px;background:#161b22;border:1px solid #30363d;border-radius:8px;line-height:1.7}
+details>summary:hover{background:#21262d}
+details[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+details>.dbody,details.q>*:not(summary){margin-left:0}
+details.q{border:1px solid #30363d;border-radius:8px;background:#161b22}
+details.q>summary{background:#1c232c;border:0;border-radius:8px}
+details.q[open]>summary{border-bottom:1px solid #30363d}
+details.q>div,details.q>p,details.q>details{margin-left:14px;margin-right:14px}
+details.inner>summary{font-weight:500;background:#12181f}
+.qtag{display:inline-block;background:#238636;color:#fff;border-radius:10px;padding:1px 9px;font-size:13px;margin-right:8px;white-space:nowrap}
+.qmeta{font-size:14px;color:#8b9bab;margin:10px 14px}
+.qans{background:#122018;border-left:3px solid #3ee089;padding:6px 14px;margin:10px 14px}
+.qans h4,.page h4{margin:10px 0 6px;font-size:17px;color:#7ee0a3}
+.toc{max-width:980px;margin:0 0 24px}
+.toc ul{list-style:none;padding:8px 14px;margin:0;columns:2;column-gap:28px;background:#161b22;border:1px solid #30363d;border-top:0;border-radius:0 0 8px 8px}
+.toc li{margin:3px 0;font-size:15px;line-height:1.6;break-inside:avoid}.toc li.l3{margin-left:14px;font-size:14px}
+.toc a{text-decoration:none}
+.src{font-size:14px;line-height:1.8;color:#c9d1d9;background:#161b22;border:1px dashed #3d4a3f;border-radius:8px;padding:8px 14px;margin:14px 0 26px}
+.sup{display:inline-block;font-size:12px;background:#3d3416;color:#f0d48a;border-radius:8px;padding:1px 7px;margin:0 3px;white-space:nowrap}
+.warn{display:inline-block;font-size:12px;background:#3a1a1a;color:#ffb4b4;border-radius:8px;padding:1px 7px;margin:0 3px;white-space:nowrap}
+.mnemonic{background:#2a2412;border-left:4px solid #d1a73b;padding:8px 14px;margin:14px 0;font-weight:600;color:#f0d48a}
+a.qref{font-size:.92em;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:14px;padding:2px 10px;background:#161b22;color:#5eead4}
+.chips a:hover{background:#21262d}
+img{max-width:100%;height:auto}
+footer.site{margin-top:48px;padding-top:6px;border-top:2px solid #30363d;font-size:15px;color:#c9d1d9}
+footer.site h2{font-size:21px;margin:22px 0 10px;color:#3ee089}footer.site h3{font-size:17px;margin:18px 0 8px;border:0;padding:0;color:#f0f6fc}
+footer.site ul{padding-left:22px}footer.site li{margin:8px 0;line-height:1.8}
+.disclaimer{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px 16px;color:#e6edf3}
+@media(max-width:900px){.toc ul{columns:1}details.q>div,details.q>p,details.q>details{margin-left:8px;margin-right:8px}}
+@media print{details>*{display:block!important}details>summary{background:none;border:0;color:#111}.toc{display:none}footer.site,footer.site h2,footer.site h3,.disclaimer{color:#111;background:#fff;border-color:#ccc}}
+
+/* ---- security-notes extras ---- */
+.legal{background:#2a1717;border-left:4px solid #f87171;padding:12px 18px;margin:20px 0;color:#ffd7d7}
+.legal strong{color:#fecaca}
+ol.steps{list-style:none;padding-left:0;counter-reset:step;margin:16px 0}
+ol.steps>li{position:relative;padding:14px 18px 14px 64px;margin:12px 0;background:#161b22;border:1px solid #30363d;border-radius:10px}
+ol.steps>li::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:18px;width:32px;height:32px;border-radius:50%;background:#122018;color:#3ee089;border:1px solid #3ee089;font-size:14px;font-weight:700;line-height:30px;text-align:center}
+ol.steps>li h3{margin:0 0 8px;border:0;padding:0;font-size:19px;color:#f0f6fc}
+ol.steps>li p:last-child{margin-bottom:0}
+.case{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:6px 20px 16px;margin:16px 0}
+.case h3{margin-top:18px}
+.case .official{font-size:14px;color:#8b9bab;margin:8px 0 0}
+.page table.res{font-size:15px}
+.page table.res th:first-child,.page table.res td:first-child{white-space:nowrap}
+
+.prob{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px 18px;margin:16px 0;scroll-margin-top:110px}
+.prob .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:.86rem}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;border:1px solid #30363d;background:#0d1117;color:#c9d1d9}
+.tag.d-基礎{border-color:#3ee089;color:#3ee089}.tag.d-研究所程度{border-color:#5eead4;color:#5eead4}.tag.d-進階{border-color:#f0883e;color:#f0883e}
+.tag.ext{border-color:#d2a8ff;color:#d2a8ff}.tag.pid{font-family:ui-monospace,monospace}
+.prob details{margin-top:10px;border-top:1px dashed #30363d;padding-top:8px}
+.prob summary{cursor:pointer;color:#3ee089;font-weight:600}
+.prob details p{margin:.55em 0}
+.note{color:#f0883e;font-weight:600}.key{display:inline-block;margin-left:6px;color:#3ee089;font-weight:600}
+.kbox{background:#11161d;border-left:3px solid #3ee089;padding:10px 14px;margin:12px 0;border-radius:6px}
+.kbox h4{margin:0 0 6px;color:#e6edf3}.refs a{margin-right:8px;font-family:ui-monospace,monospace;font-size:.85rem}
+table.idx{border-collapse:collapse;width:100%;margin:10px 0}table.idx td,table.idx th{border:1px solid #30363d;padding:6px 8px;vertical-align:top}
+table.idx th{background:#161b22}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.chips a{display:inline-block;margin:3px 6px 3px 0;font-family:ui-monospace,monospace;font-size:.85rem}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script></head><body><nav class="topnav" aria-label="本站導覽"><div class="row"><div class="brand"><div class="kicker">CALCULUS NOTES</div><strong>清華生醫院丙組 微積分</strong></div>
+<div class="groups"><div class="group"><span class="glabel">頁面</span><a href="index.html">首頁</a><a href="knowledge.html">知識總覽</a><a href="years.html">依年份／考試</a><a href="topic-t1.html">1. 極限與黎曼和</a><a href="topic-t2.html">2. 判斷敘述真偽</a><a href="topic-t3.html">3. 微分計算與應用</a><a href="topic-t4.html">4. 積分技巧與微積分基本定理</a><a href="topic-t5.html" aria-current="page">5. 積分應用與微分方程</a><a href="topic-t6.html">6. 數列與級數</a><a href="topic-t7.html">7. 多變數、向量與重積分</a><a href="nycu.html">交大大會考（進階）</a></div></div><div class="ext"><a href="https://pigon2233.github.io/">← 回主頁</a></div></div></nav><main><header class="hero"><div class="kicker">主題 5 / 7</div><h1>積分應用與微分方程</h1><p>清華 11 題 · 延伸練習 4 題 · 相關交大大會考（進階）6 題</p><p>難度標籤：<span class="tag d-基礎">基礎</span> 低於考試程度、用來暖身；<span class="tag d-研究所程度">研究所程度</span> 相當於清華丙組考題（本站主要參考基準）；<span class="tag d-進階">進階</span> 難於清華丙組（交大大會考多數題目、部分延伸題）。</p></header>
+<section id="review"><h2>相關微積分知識</h2><div class="kbox"><h4>面積</h4><div>\(\int_a^b|f-g|\)：一定要在交點拆開。極座標面積 \(\frac12\int r^2d\theta\)。</div><div class="refs">用到的題目：<a href="topic-t5.html#N111-6">N111-6</a><a href="topic-t5.html#N109-3">N109-3</a><a href="nycu.html#Y114S-1">Y114S-1</a></div></div><div class="kbox"><h4>旋轉體積</h4><div>圓盤／墊圈 \(\pi\int(R^2-r^2)\)；圓柱殼 \(2\pi\int(\text{半徑})(\text{高})\)，半徑是到旋轉軸的距離。</div><div class="refs">用到的題目：<a href="topic-t5.html#N107-4">N107-4</a><a href="topic-t5.html#N114-6">N114-6</a><a href="topic-t5.html#N110-5">N110-5</a><a href="topic-t5.html#E5-1">E5-1</a><a href="nycu.html#Y114F-9">Y114F-9</a></div></div><div class="kbox"><h4>弧長與旋轉曲面面積</h4><div>\(L=\int\sqrt{1+y'^2}dx\)；參數 \(\int\sqrt{x'^2+y'^2}dt\)；極座標 \(\int\sqrt{r^2+r'^2}d\theta\)。曲面 \(2\pi\int y\,ds\)。</div><div class="refs">用到的題目：<a href="topic-t5.html#N108-5">N108-5</a><a href="topic-t5.html#N112-6">N112-6</a><a href="topic-t5.html#E5-2">E5-2</a><a href="nycu.html#Y114F-15">Y114F-15</a></div></div><div class="kbox"><h4>一階線性 ODE</h4><div>\(y'+p(x)y=q(x)\)：積分因子 \(\mu=e^{\int p}\)，\((\mu y)'=\mu q\)。解在 \(p,q\) 連續的區間上唯一存在。</div><div class="refs">用到的題目：<a href="topic-t5.html#N108-6">N108-6</a><a href="topic-t5.html#N112-7">N112-7</a></div></div><div class="kbox"><h4>可分離與指數／logistic 模型</h4><div>\(y'=ky\Rightarrow y=y_0e^{kt}\)（倍增時間、半衰期）。logistic \(y'=Ky(M-y)\)：令 \(u=1/y\) 化為線性。非線性方程的解可能有限時間爆炸，要寫存在區間。</div><div class="refs">用到的題目：<a href="topic-t5.html#N115-4">N115-4</a><a href="topic-t5.html#N109-6">N109-6</a><a href="topic-t5.html#E5-3">E5-3</a><a href="topic-t5.html#E5-4">E5-4</a></div></div></section>
+<section id="nthu"><h2>清華丙組考古題（研究所程度）</h2><article class="prob" id="N115-4"><div class="meta"><span class="tag pid">N115-4</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 115 學年度 生醫院丙組 微積分｜第 4 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/115/0601.pdf">原卷</a> · <a href="pdf/nthu_115.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 實驗室有某種細菌，繁殖速度為每 2 天可增長為原本 3 倍之數量。(A) (5%) 若 2 週後該種細菌數量為 2843.1 萬隻，試問其原本數量為何？(B) (5%) 試問第 16 天時該種細菌數量為多少？</div><details><summary>詳解</summary><p>模型：\(P(t+2)=3P(t)\)，固定倍率成長，\(P(t)=P_0\cdot3^{t/2}\)（\(t\) 以天計；等價於 \(P'=kP\) 的解 \(P_0e^{kt}\)，\(e^{2k}=3\)）。</p><p>(A) 14 天：\(P(14)=P_0\cdot3^7=2187P_0=2843.1\) 萬，\(P_0=\frac{2843.1}{2187}=\boxed{1.3\text{ 萬隻}}\)（13000 隻）。</p><p>(B) \(P(16)=P_0\cdot3^8=1.3\times6561=\boxed{8529.3\text{ 萬隻}}\)（也等於 \(P(14)\times3\)）。</p></details></article><article class="prob" id="N114-6"><div class="meta"><span class="tag pid">N114-6</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 114 學年度 生醫院丙組 微積分｜第 6 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/114/0601.pdf">原卷</a> · <a href="pdf/nthu_114.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 令 \(R\) 為曲線 \(y=\sin^2x\) 與 \(x\) 軸在 \([0,\frac\pi6]\) 區間所圍成之平面區域。求平面區域 \(R\) 繞 \(y\) 軸旋轉所得旋轉體的體積。</div><details><summary>詳解</summary><p>圓柱殼法：半徑 \(x\)、高 \(\sin^2x\)，區間在 \(y\) 軸同一側。\[V=2\pi\int_0^{\pi/6}x\sin^2x\,dx=\pi\int_0^{\pi/6}(x-x\cos2x)\,dx.\]</p><p>\(\int_0^{\pi/6}x\,dx=\frac{\pi^2}{72}\)；分部積分 \(\int_0^{\pi/6}x\cos2x\,dx=\left[\frac{x\sin2x}2+\frac{\cos2x}4\right]_0^{\pi/6}=\frac{\sqrt3\pi}{24}+\frac18-\frac14=\frac{\sqrt3\pi}{24}-\frac18\)。</p><p>\[V=\pi\left(\frac{\pi^2}{72}-\frac{\sqrt3\pi}{24}+\frac18\right)=\boxed{\frac\pi{72}\left(\pi^2-3\sqrt3\pi+9\right)}\approx0.1111.\] 數值積分檢驗一致。</p></details></article><article class="prob" id="N112-7"><div class="meta"><span class="tag pid">N112-7</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 112 學年度 生醫院丙組 微積分｜第 7 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/112/0601.pdf">原卷</a> · <a href="pdf/nthu_112.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 試求下列初始值問題 (initial-value problem) 的解：\(\dfrac{dy}{dx}=x^2y\cos x\)，\(y(0)=2\)。</div><details><summary>詳解</summary><p>令 \(P(x)=\int_0^xt^2\cos t\,dt\)。分部積分兩次：\(P(x)=x^2\sin x+2x\cos x-2\sin x\)（驗算 \(P'=x^2\cos x\)，\(P(0)=0\)）。</p><p>方程為 \(y'=P'(x)y\)。\((ye^{-P})'=e^{-P}(y'-P'y)=0\)，所以 \(ye^{-P}\) 為常數 \(=y(0)=2\)。</p><p>\[y(x)=2\exp\left(x^2\sin x+2x\cos x-2\sin x\right),\quad x\in\mathbb R.\] 上述論證沒有除以 \(y\)，所以解唯一；數值 ODE 解驗證一致。</p></details></article><article class="prob" id="N112-6"><div class="meta"><span class="tag pid">N112-6</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 112 學年度 生醫院丙組 微積分｜第 6 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/112/0601.pdf">原卷</a> · <a href="pdf/nthu_112.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 試求下列曲線線段的弧長 (arc length)：\(y=x^{2/3}\)，\(x\in[1,8]\)。</div><details><summary>詳解</summary><p>\(L=\int_1^8\sqrt{1+y'^2}dx\)，\(y'=\frac23x^{-1/3}\) 在 \([1,8]\) 連續。\(\sqrt{1+y'^2}=\frac{\sqrt{9x^{2/3}+4}}{3x^{1/3}}\)。</p><p>令 \(u=9x^{2/3}+4\)，\(du=6x^{-1/3}dx\)；\(x=1\to13\)，\(x=8\to40\)：\[L=\frac1{18}\int_{13}^{40}\sqrt u\,du=\frac1{27}\left(40^{3/2}-13^{3/2}\right)=\boxed{\frac{80\sqrt{10}-13\sqrt{13}}{27}}\approx7.6337.\]</p><p>合理性：端點 \((1,1)\)、\((8,4)\) 直線距離 \(\sqrt{58}\approx7.616\)，弧長略大；數值積分得 7.63371。</p></details></article><article class="prob" id="N111-6"><div class="meta"><span class="tag pid">N111-6</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 111 學年度 生醫院丙組 微積分｜第 6 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/111/0601.pdf">原卷</a> · <a href="pdf/nthu_111.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(5%) 令 \(\Omega\) 為兩曲線 \(y=\sin x\) 和 \(y=\cos x\) 在 \(x=0\) 與 \(x=\frac\pi2\) 之間所圍成之平面區域。試求 \(\Omega\) 之面積。</div><details><summary>詳解</summary><p>交點 \(x=\frac\pi4\)。\(x<\frac\pi4\) 時 \(\cos x>\sin x\)，之後相反，必須在交點拆開：\[A=\int_0^{\pi/4}(\cos x-\sin x)dx+\int_{\pi/4}^{\pi/2}(\sin x-\cos x)dx=(\sqrt2-1)+(\sqrt2-1)=\boxed{2\sqrt2-2}.\]</p></details></article><article class="prob" id="N110-5"><div class="meta"><span class="tag pid">N110-5</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 110 學年度 生命科學院丙組 微積分｜第 5 題</span> <a href="https://yamol.tw/exam-110%E5%B9%B4++110+%E5%9C%8B%E7%AB%8B%E6%B8%85%E8%8F%AF%E5%A4%A7%E5%AD%B8%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E5%85%A5%E5%AD%B8%E8%A9%A6%E9%A1%8C_%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E9%99%A2%E4%B8%99%E7%B5%84%E5%BE%AE%E7%A9%8D%E5%88%861045-104516.htm">原卷</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 令 \(a>0\)，\(b>0\) 且 \(R\) 為曲線 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\) 所圍成的橢圓平面區域。求 \(R\) 繞著 \(x\)-軸旋轉所形成之旋轉體的體積。</div><details><summary>詳解</summary><p>繞 \(x\) 軸用圓盤法：截面半徑 \(y=b\sqrt{1-x^2/a^2}\)（取上半部即可，下半部旋轉後重合）。</p><p>\[V=\pi\int_{-a}^ab^2\left(1-\frac{x^2}{a^2}\right)dx=\pi b^2\left(2a-\frac{2a}3\right)=\boxed{\frac43\pi ab^2}.\] \(a=b\) 時退化為球體積，合理。</p></details></article><article class="prob" id="N109-6"><div class="meta"><span class="tag pid">N109-6</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 109 學年度 生醫院丙組 微積分｜第 6 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=88479&amp;iDP=60218&amp;iS=260">原卷</a> · <a href="pdf/nthu_109.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 假設 \(K>0\) 為一常數，求下列初始值問題 (initial-value problem) 的解：\[\frac{dy}{dt}=Ky(M-y),\quad y(0)=1.\]</div><details><summary>詳解</summary><p>題目未說明 \(M\)；這是 logistic 模型，\(M\) 為常數（承載量），以下設 \(M>0\)（\(M=0\) 另行處理於最後）。</p><p>\(y(0)=1\neq0\)，在解存在的區間上若 \(y\neq0\)，令 \(u=1/y\)：\(u'=-\frac{y'}{y^2}=-\frac{K(M-y)}{y}=-KMu+K\)。這是一階線性方程：\((ue^{KMt})'=Ke^{KMt}\)。</p><p>積分並用 \(u(0)=1\)：\(u(t)=\frac1M+\left(1-\frac1M\right)e^{-KMt}\)。所以 \[y(t)=\frac{M}{1+(M-1)e^{-KMt}}.\]</p><p>檢查：\(t\ge0\) 時 \(0<e^{-KMt}\le1\)，所以分母 \(\ge\min(1,M)>0\)，解在 \([0,\infty)\) 有定義，且 \(t\to\infty\) 時 \(y\to M\)。\(M=1\) 時 \(y\equiv1\)（平衡解）。若 \(M=0\)，方程為 \(y'=-Ky^2\)，解為 \(y=\frac1{1+Kt}\)。數值解驗證（\(K=2,M=3\)）一致。</p></details></article><article class="prob" id="N109-3"><div class="meta"><span class="tag pid">N109-3</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 109 學年度 生醫院丙組 微積分｜第 3 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=88479&amp;iDP=60218&amp;iS=260">原卷</a> · <a href="pdf/nthu_109.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 令 \(\Omega_1\) 為曲線 \(y=\frac1x\) 與 \(x\)-軸在 \([1,5]\) 閉區間所圍成之平面區域；\(\Omega_2\) 為曲線 \(y=e^x\) 與 \(x\)-軸在 \([0,b]\) 閉區間所圍成之平面區域。試求正數 \(b\) 使得 \(\Omega_1\) 與 \(\Omega_2\) 有相同面積。</div><details><summary>詳解</summary><p>\(|\Omega_1|=\int_1^5\frac{dx}x=\ln5\)；\(|\Omega_2|=\int_0^be^xdx=e^b-1\)。</p><p>\(e^b-1=\ln5\Rightarrow b=\boxed{\ln(1+\ln5)}\approx0.9587\)，確實為正。</p></details></article><article class="prob" id="N108-6"><div class="meta"><span class="tag pid">N108-6</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 108 學年度 生醫院丙組 微積分｜第 6 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=84603&amp;iDP=56126&amp;iS=260">原卷</a> · <a href="pdf/nthu_108.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 求下列初始值問題 (initial-value problem) 的解：\[\frac{dy}{dx}-\frac yx=\ln x,\quad y(1)=3.\]</div><details><summary>詳解</summary><p>這是一階線性方程，在 \(x>0\) 上考慮（初值在 \(x=1\)，且 \(\ln x\) 只在 \(x>0\) 有定義）。積分因子 \(\mu=e^{\int-1/x\,dx}=\frac1x\)。</p><p>\(\left(\frac yx\right)'=\frac{y'}x-\frac y{x^2}=\frac1x\left(y'-\frac yx\right)=\frac{\ln x}x\)。積分：\(\frac yx=\frac{(\ln x)^2}2+C\)。</p><p>\(y(1)=3\Rightarrow C=3\)。所以 \(\boxed{y=x\left(\tfrac12(\ln x)^2+3\right)}\)，\(x>0\)。由上式推導過程，解唯一。</p></details></article><article class="prob" id="N108-5"><div class="meta"><span class="tag pid">N108-5</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 108 學年度 生醫院丙組 微積分｜第 5 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=84603&amp;iDP=56126&amp;iS=260">原卷</a> · <a href="pdf/nthu_108.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 求下列曲線的弧長 (arc length)：\(y=e^x\)，\(0\le x\le1\)。</div><details><summary>詳解</summary><p>\(L=\int_0^1\sqrt{1+e^{2x}}\,dx\)。令 \(u=\sqrt{1+e^{2x}}\)，則 \(u^2=1+e^{2x}\)，\(2u\,du=2e^{2x}dx\)，\(dx=\dfrac{u\,du}{u^2-1}\)。</p><p>\[\int u\cdot\frac{u}{u^2-1}du=\int\left(1+\frac1{u^2-1}\right)du=u+\frac12\ln\frac{u-1}{u+1}+C.\]</p><p>上下限 \(u(0)=\sqrt2\)，\(u(1)=\sqrt{1+e^2}\)：\[L=\sqrt{1+e^2}-\sqrt2+\frac12\ln\frac{\sqrt{1+e^2}-1}{\sqrt{1+e^2}+1}-\frac12\ln\frac{\sqrt2-1}{\sqrt2+1}\approx2.0035.\] 數值積分驗證一致。</p></details></article><article class="prob" id="N107-4"><div class="meta"><span class="tag pid">N107-4</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 107 學年度 生醫院丙組 微積分｜第 4 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=83038&amp;iDP=48048&amp;iS=260">原卷</a> · <a href="pdf/nthu_107.pdf">備份</a> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">(10%) 令 \(R\) 為曲線 \(y=\sqrt x\) 與 \(x\) 軸在 \([0,1]\) 區間所圍成的平面區域。求 \(R\) 繞著直線 \(x=-1\) 旋轉所形成之旋轉體的體積。</div><details><summary>詳解</summary><p>繞鉛直線用<b>圓柱殼法</b>：在 \(x\) 處的薄片到旋轉軸 \(x=-1\) 的距離為 \(x+1\)，高為 \(\sqrt x\)。</p><p>\[V=2\pi\int_0^1(x+1)\sqrt x\,dx=2\pi\left[\tfrac25x^{5/2}+\tfrac23x^{3/2}\right]_0^1=2\pi\cdot\tfrac{16}{15}=\boxed{\tfrac{32\pi}{15}}.\]</p></details></article></section>
+<section id="ext"><h2>延伸練習（自編，非考古題）</h2><article class="prob" id="E5-1"><div class="meta"><span class="tag pid">E5-1</span><span class="tag d-基礎">基礎</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">區域 \(R\) 由 \(y=x^2\) 與 \(y=\sqrt x\) 所圍成。(1) 以墊圈法求 \(R\) 繞 \(x\) 軸的旋轉體積；(2) 以圓柱殼法求繞 \(y\) 軸的旋轉體積。</div><details><summary>詳解</summary><p>交點 \(x=0,1\)，\([0,1]\) 上 \(\sqrt x\ge x^2\)。</p><p>(1) \(\pi\int_0^1(x-x^4)dx=\frac{3\pi}{10}\)。(2) \(2\pi\int_0^1x(\sqrt x-x^2)dx=2\pi\left(\frac25-\frac14\right)=\frac{3\pi}{10}\)。（區域對 \(y=x\) 對稱，兩者相等合理。）</p></details></article><article class="prob" id="E5-2"><div class="meta"><span class="tag pid">E5-2</span><span class="tag d-研究所程度">研究所程度</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">求曲線 \(y=\frac{x^2}2-\frac{\ln x}4\)，\(1\le x\le e\) 的弧長。</div><details><summary>詳解</summary><p>\(y'=x-\frac1{4x}\)，\(1+y'^2=\left(x+\frac1{4x}\right)^2\)。</p><p>\(L=\int_1^e\left(x+\frac1{4x}\right)dx=\frac{e^2-1}2+\frac14=\boxed{\frac{e^2}2-\frac14}\)。</p></details></article><article class="prob" id="E5-3"><div class="meta"><span class="tag pid">E5-3</span><span class="tag d-基礎">基礎</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">某藥物在體內以一階速率衰減（\(\frac{dC}{dt}=-kC\)），半衰期為 6 小時。(1) 24 小時後剩下原濃度的幾分之幾？(2) 濃度降到原來的 10% 需要幾小時？</div><details><summary>詳解</summary><p>解 \(C=C_0e^{-kt}\)（唯一，因 \((Ce^{kt})'=0\)）。\(e^{-6k}=\frac12\Rightarrow C=C_0\,2^{-t/6}\)。</p><p>(1) \(2^{-4}=\frac1{16}\)。(2) \(t=6\log_210=\frac{6\ln10}{\ln2}\approx19.93\) 小時。</p></details></article><article class="prob" id="E5-4"><div class="meta"><span class="tag pid">E5-4</span><span class="tag d-研究所程度">研究所程度</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">積分應用與微分方程</span></div>
+<div class="stmt">解 \(y'=xy^2\)，\(y(0)=1\)，並說明解的存在區間。</div><details><summary>詳解</summary><p>初值附近 \(y\neq0\)，分離變數：\(-\frac1y=\frac{x^2}2+C\)，\(C=-1\)，\(y=\frac2{2-x^2}\)。</p><p>解只存在於 \((-\sqrt2,\sqrt2)\)（\(x\to\sqrt2^-\) 時爆炸）：非線性方程的解不一定在整條實數線存在。</p></details></article></section>
+<section id="nycu-rel"><h2>同主題的交大大會考題（進階，另見專區）</h2><p class="chips"><a href="nycu.html#Y114F-8">Y114F-8</a><a href="nycu.html#Y114F-9">Y114F-9</a><a href="nycu.html#Y114F-15">Y114F-15</a><a href="nycu.html#Y114F-F1A">Y114F-F1A</a><a href="nycu.html#Y114F-F1B">Y114F-F1B</a><a href="nycu.html#Y114S-1">Y114S-1</a></p></section></main><footer class="site" id="refs"><h2>聲明與來源</h2><div class="disclaimer">
+<p><strong>免責聲明</strong>：本站是個人整理的學習筆記，僅供教育與自我複習使用，<strong>不是</strong>清華大學、陽明交通大學或任何機構的官方解答。試題著作權屬原出題單位；解答為整理者自行撰寫，可能有誤，請以原卷與官方公告為準。</p>
+<p><strong>來源標示</strong>：每一題都標明學校、學年度、考試與題號，並連到原始試卷。清華 111、112、114、115 為清華圖書館官方公開考古題；107–109 取自第三方鏡像（大碩 get.com.tw）；110 取自第三方轉錄（阿摩 yamol），非原卷且部分缺圖；113 學年度清華「試題不公開」。交大題目取自陽明交大微積分教學資訊網。標示「延伸練習・自編，非考古題」者為整理者自編。整理日期 2026-12-09（台北時間）。</p>
+<p><strong>聯絡／勘誤</strong>：<a href="mailto:jasonliao1126@gmail.com">jasonliao1126@gmail.com</a></p></div>
+<h3>試卷來源</h3><ul><li>清華 107 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=83038&amp;iDP=48048&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_107.pdf">PDF</a></li><li>清華 108 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=84603&amp;iDP=56126&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_108.pdf">PDF</a></li><li>清華 109 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=88479&amp;iDP=60218&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_109.pdf">PDF</a></li><li>清華 110 學年度 生命科學院丙組 微積分：<a href="https://yamol.tw/exam-110%E5%B9%B4++110+%E5%9C%8B%E7%AB%8B%E6%B8%85%E8%8F%AF%E5%A4%A7%E5%AD%B8%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E5%85%A5%E5%AD%B8%E8%A9%A6%E9%A1%8C_%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E9%99%A2%E4%B8%99%E7%B5%84%E5%BE%AE%E7%A9%8D%E5%88%861045-104516.htm">原始來源</a>（第三方轉錄（阿摩 yamol），非原卷；部分題目缺圖）</li><li>清華 111 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/111/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_111.pdf">PDF</a></li><li>清華 112 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/112/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_112.pdf">PDF</a></li><li>清華 114 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/114/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_114.pdf">PDF</a></li><li>清華 115 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/115/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_115.pdf">PDF</a></li><li>陽明交大 114 學年度 微積分甲(一) 會考（A 卷）：<a href="https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724105815153.pdf">原始來源</a>（陽明交大微積分教學資訊網；答案 https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724105836814.pdf）；本站備份：<a href="pdf/nycu_114F_exam.pdf">PDF</a></li><li>陽明交大 114 學年度 微積分甲(二) 會考（A 卷）：<a href="https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724163627246.pdf">原始來源</a>（陽明交大微積分教學資訊網；答案 https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724163648152.pdf）；本站備份：<a href="pdf/nycu_114S_exam.pdf">PDF</a></li>
+<li>清華圖書館考古題索引：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/ls.html">連結</a></li>
+<li>清華 115 學年度碩士班招生簡章：<a href="https://adms.site.nthu.edu.tw/p/404-1207-297604.php?Lang=zh-tw">招生公告</a></li>
+<li>清華 116 學年度碩士班招生簡章：<a href="https://adms.site.nthu.edu.tw/p/406-1207-317484,r1259.php?Lang=zh-tw">招生公告</a>、<a href="https://adms.site.nthu.edu.tw/var/file/207/1207/img/813069005.pdf">簡章 PDF</a>；生醫學院 116 考科調整公告：<a href="https://cls.site.nthu.edu.tw/p/406-1469-301010,r7381.php?Lang=zh-tw">連結</a></li>
+<li>陽明交大微積分會考考古題：<a href="https://calculus.math.nycu.edu.tw/calculusmath/ch/app/folder/39535">連結</a></li>
+<li>交叉參考（非逐題來源）：朱式幸福 <a href="https://chu246.blogspot.com/2026/09/115_0299116456.html">115 詳解</a>、<a href="https://chu246.blogspot.com/2026/02/114_4.html">114 詳解</a>、<a href="https://chu246.blogspot.com/2024/03/112_23.html">112 詳解</a></li></ul>
+<p>本站：<a href="https://pigon2233.github.io/">pigon2233.github.io</a>　·　儲存庫：<a href="https://github.com/pigon2233/calculus-notes">github.com/pigon2233/calculus-notes</a></p></footer><script>(function(){function o(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.querySelector("details");if(d)d.open=true;el.scrollIntoView();}window.addEventListener("hashchange",o);o();})();</script></body></html>

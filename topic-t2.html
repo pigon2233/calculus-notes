@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判斷敘述真偽（反例與定理）｜清華丙組微積分筆記</title><meta name="description" content="判斷敘述真偽（反例與定理）：清華生醫院丙組微積分考古題詳解與相關定理">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
+body{
+  margin:0;
+  background:#0d1117;
+  color:#e6edf3;
+  font-family:"Noto Sans CJK TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  font-size:18px;
+  line-height:1.95;
+}
+button,input,select{font:inherit;color:inherit;border:1px solid #30363d;border-radius:7px;background:#161b22}
+button{padding:8px 13px;cursor:pointer}button:hover{background:#21262d}button.active{background:#238636;color:#fff;border-color:#238636}
+a{color:#5eead4;overflow-wrap:anywhere}
+a:hover{color:#99f6e4}
+.topnav{position:sticky;top:0;z-index:20;background:#010409;border-bottom:1px solid #30363d;padding:12px 28px 14px}
+.topnav .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.topnav .brand{min-width:10em}
+.topnav .kicker{font-size:12px;letter-spacing:.11em;color:#3ee089;margin:0 0 2px}
+.topnav .brand strong{display:block;font-size:18px;color:#e6edf3;font-weight:700;line-height:1.4}
+.topnav .groups{flex:1;display:flex;flex-direction:column;gap:7px}
+.topnav .group{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.topnav .glabel{font-size:12px;color:#8b9bab;margin-right:4px;min-width:3.2em}
+.topnav a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:20px;padding:4px 11px;background:#161b22;color:#5eead4}
+.topnav a:hover{background:#21262d;border-color:#3ee089;color:#99f6e4}
+.topnav a.current{background:#238636;color:#fff;border-color:#238636}
+.topnav .ext{margin-left:auto}
+main{padding:28px 48px 72px;max-width:1180px;margin:0 auto}
+header{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px 28px 22px;margin-bottom:28px}
+header h1{font-size:28px;line-height:1.5;margin:8px 0 10px;color:#f0f6fc}
+.kicker{font-size:13px;letter-spacing:.11em;color:#3ee089}
+.status{font-size:13px;color:#8b9bab}
+.page h2{font-size:27px;color:#3ee089;line-height:1.6;margin:40px 0 18px;padding-top:8px}
+.page h3{font-size:21px;line-height:1.7;border-left:4px solid #3ee089;padding-left:13px;margin:32px 0 16px;color:#f0f6fc}
+.page p{margin:16px 0 22px}.page strong{color:#7ee0a3}
+code,kbd,samp{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK TC",monospace;
+  font-size:.9em;
+  background:#010409;
+  color:#7ee0a3;
+  border:1px solid #30363d;
+  border-radius:5px;
+  padding:.1em .4em;
+}
+.page table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.8;margin:20px 0;background:#161b22;color:#e6edf3}
+.page th{background:#1c2a22;text-align:left;color:#7ee0a3;font-weight:650}
+.page th,.page td{padding:10px 12px;border:1px solid #30363d;vertical-align:top}
+.page tbody tr:nth-child(even) td{background:#12181f}
+.page tbody tr:hover td{background:#1a2330}
+.page ul,.page ol{padding-left:26px}.page li{margin:10px 0}
+.sectionnav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 22px}
+.sectionnav a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:20px;padding:4px 11px;background:#161b22;color:#5eead4}
+.sectionnav a:hover{background:#21262d}
+.tag{display:inline-block;font-size:12px;line-height:1;border-radius:10px;padding:3px 7px;margin:0 3px 2px 0;white-space:nowrap}
+.tag-f{background:#1a3d2e;color:#7ee0a3}.tag-l{background:#3d3416;color:#f0d48a}.tag-v{background:#163042;color:#9cd7f0}
+.callout{background:#161b22;border-left:3px solid #3ee089;padding:12px 18px;margin:20px 0;color:#e6edf3}
+.filter{width:100%;max-width:420px;padding:8px 10px;font-size:16px;margin:8px 0 16px}
+.barwrap{margin:8px 0 18px}.barrow{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.track{background:#21262d;border-radius:4px;height:16px;overflow:hidden;display:flex}
+.seg{height:100%}.seg-f{background:#238636}.seg-l{background:#3ee089}.seg-v{background:#58a6ff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:8px 0 28px}
+a.card, .card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#161b22;border:1px solid #30363d;border-radius:12px;text-decoration:none;color:inherit}
+a.card:hover{background:#1c2330;border-color:#3ee089}
+.card .ck{font-size:12px;letter-spacing:.08em;color:#8b9bab}
+.card h3{margin:0;font-size:20px;color:#f0f6fc;border:0;padding:0}
+.card p{margin:0;font-size:15px;color:#c9d1d9}
+footer.site{margin-top:40px;padding-top:16px;border-top:1px solid #30363d;font-size:14px;color:#8b9bab}
+@media(max-width:900px){
+.topnav{padding:10px 16px}main{padding:20px 16px 56px}
+body{font-size:17px}.page h2{font-size:24px}.page h3{font-size:20px}
+.page table{display:block;overflow-x:auto;font-size:14px}.page th,.page td{min-width:110px;padding:10px}
+header h1{font-size:24px}.cards{grid-template-columns:1fr}
+.topnav .ext{margin-left:0}
+}
+@media print{
+.topnav,.filter,.sectionnav{display:none!important}
+main{padding:0;max-width:none}body{background:#fff;color:#111;font-size:11pt}
+a{color:#0645ad}.page h2,.page h3,header h1,.kicker,.topnav .kicker{color:#111}
+.page table{display:table;font-size:9pt;background:#fff;color:#111}a.card{break-inside:avoid}
+.page th,.page td{border-color:#ccc}.page th{background:#eee;color:#111}
+}
+
+/* ---- v3: details, toc, sources, footer ---- */
+details{margin:10px 0}
+details>summary{cursor:pointer;font-weight:600;color:#e6edf3;padding:8px 12px;background:#161b22;border:1px solid #30363d;border-radius:8px;line-height:1.7}
+details>summary:hover{background:#21262d}
+details[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+details>.dbody,details.q>*:not(summary){margin-left:0}
+details.q{border:1px solid #30363d;border-radius:8px;background:#161b22}
+details.q>summary{background:#1c232c;border:0;border-radius:8px}
+details.q[open]>summary{border-bottom:1px solid #30363d}
+details.q>div,details.q>p,details.q>details{margin-left:14px;margin-right:14px}
+details.inner>summary{font-weight:500;background:#12181f}
+.qtag{display:inline-block;background:#238636;color:#fff;border-radius:10px;padding:1px 9px;font-size:13px;margin-right:8px;white-space:nowrap}
+.qmeta{font-size:14px;color:#8b9bab;margin:10px 14px}
+.qans{background:#122018;border-left:3px solid #3ee089;padding:6px 14px;margin:10px 14px}
+.qans h4,.page h4{margin:10px 0 6px;font-size:17px;color:#7ee0a3}
+.toc{max-width:980px;margin:0 0 24px}
+.toc ul{list-style:none;padding:8px 14px;margin:0;columns:2;column-gap:28px;background:#161b22;border:1px solid #30363d;border-top:0;border-radius:0 0 8px 8px}
+.toc li{margin:3px 0;font-size:15px;line-height:1.6;break-inside:avoid}.toc li.l3{margin-left:14px;font-size:14px}
+.toc a{text-decoration:none}
+.src{font-size:14px;line-height:1.8;color:#c9d1d9;background:#161b22;border:1px dashed #3d4a3f;border-radius:8px;padding:8px 14px;margin:14px 0 26px}
+.sup{display:inline-block;font-size:12px;background:#3d3416;color:#f0d48a;border-radius:8px;padding:1px 7px;margin:0 3px;white-space:nowrap}
+.warn{display:inline-block;font-size:12px;background:#3a1a1a;color:#ffb4b4;border-radius:8px;padding:1px 7px;margin:0 3px;white-space:nowrap}
+.mnemonic{background:#2a2412;border-left:4px solid #d1a73b;padding:8px 14px;margin:14px 0;font-weight:600;color:#f0d48a}
+a.qref{font-size:.92em;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:14px;padding:2px 10px;background:#161b22;color:#5eead4}
+.chips a:hover{background:#21262d}
+img{max-width:100%;height:auto}
+footer.site{margin-top:48px;padding-top:6px;border-top:2px solid #30363d;font-size:15px;color:#c9d1d9}
+footer.site h2{font-size:21px;margin:22px 0 10px;color:#3ee089}footer.site h3{font-size:17px;margin:18px 0 8px;border:0;padding:0;color:#f0f6fc}
+footer.site ul{padding-left:22px}footer.site li{margin:8px 0;line-height:1.8}
+.disclaimer{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px 16px;color:#e6edf3}
+@media(max-width:900px){.toc ul{columns:1}details.q>div,details.q>p,details.q>details{margin-left:8px;margin-right:8px}}
+@media print{details>*{display:block!important}details>summary{background:none;border:0;color:#111}.toc{display:none}footer.site,footer.site h2,footer.site h3,.disclaimer{color:#111;background:#fff;border-color:#ccc}}
+
+/* ---- security-notes extras ---- */
+.legal{background:#2a1717;border-left:4px solid #f87171;padding:12px 18px;margin:20px 0;color:#ffd7d7}
+.legal strong{color:#fecaca}
+ol.steps{list-style:none;padding-left:0;counter-reset:step;margin:16px 0}
+ol.steps>li{position:relative;padding:14px 18px 14px 64px;margin:12px 0;background:#161b22;border:1px solid #30363d;border-radius:10px}
+ol.steps>li::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:18px;width:32px;height:32px;border-radius:50%;background:#122018;color:#3ee089;border:1px solid #3ee089;font-size:14px;font-weight:700;line-height:30px;text-align:center}
+ol.steps>li h3{margin:0 0 8px;border:0;padding:0;font-size:19px;color:#f0f6fc}
+ol.steps>li p:last-child{margin-bottom:0}
+.case{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:6px 20px 16px;margin:16px 0}
+.case h3{margin-top:18px}
+.case .official{font-size:14px;color:#8b9bab;margin:8px 0 0}
+.page table.res{font-size:15px}
+.page table.res th:first-child,.page table.res td:first-child{white-space:nowrap}
+
+.prob{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px 18px;margin:16px 0;scroll-margin-top:110px}
+.prob .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:.86rem}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;border:1px solid #30363d;background:#0d1117;color:#c9d1d9}
+.tag.d-基礎{border-color:#3ee089;color:#3ee089}.tag.d-研究所程度{border-color:#5eead4;color:#5eead4}.tag.d-進階{border-color:#f0883e;color:#f0883e}
+.tag.ext{border-color:#d2a8ff;color:#d2a8ff}.tag.pid{font-family:ui-monospace,monospace}
+.prob details{margin-top:10px;border-top:1px dashed #30363d;padding-top:8px}
+.prob summary{cursor:pointer;color:#3ee089;font-weight:600}
+.prob details p{margin:.55em 0}
+.note{color:#f0883e;font-weight:600}.key{display:inline-block;margin-left:6px;color:#3ee089;font-weight:600}
+.kbox{background:#11161d;border-left:3px solid #3ee089;padding:10px 14px;margin:12px 0;border-radius:6px}
+.kbox h4{margin:0 0 6px;color:#e6edf3}.refs a{margin-right:8px;font-family:ui-monospace,monospace;font-size:.85rem}
+table.idx{border-collapse:collapse;width:100%;margin:10px 0}table.idx td,table.idx th{border:1px solid #30363d;padding:6px 8px;vertical-align:top}
+table.idx th{background:#161b22}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.chips a{display:inline-block;margin:3px 6px 3px 0;font-family:ui-monospace,monospace;font-size:.85rem}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script></head><body><nav class="topnav" aria-label="本站導覽"><div class="row"><div class="brand"><div class="kicker">CALCULUS NOTES</div><strong>清華生醫院丙組 微積分</strong></div>
+<div class="groups"><div class="group"><span class="glabel">頁面</span><a href="index.html">首頁</a><a href="knowledge.html">知識總覽</a><a href="years.html">依年份／考試</a><a href="topic-t1.html">1. 極限與黎曼和</a><a href="topic-t2.html" aria-current="page">2. 判斷敘述真偽</a><a href="topic-t3.html">3. 微分計算與應用</a><a href="topic-t4.html">4. 積分技巧與微積分基本定理</a><a href="topic-t5.html">5. 積分應用與微分方程</a><a href="topic-t6.html">6. 數列與級數</a><a href="topic-t7.html">7. 多變數、向量與重積分</a><a href="nycu.html">交大大會考（進階）</a></div></div><div class="ext"><a href="https://pigon2233.github.io/">← 回主頁</a></div></div></nav><main><header class="hero"><div class="kicker">主題 2 / 7</div><h1>判斷敘述真偽（反例與定理）</h1><p>清華 12 題 · 延伸練習 4 題 · 相關交大大會考（進階）1 題</p><p>難度標籤：<span class="tag d-基礎">基礎</span> 低於考試程度、用來暖身；<span class="tag d-研究所程度">研究所程度</span> 相當於清華丙組考題（本站主要參考基準）；<span class="tag d-進階">進階</span> 難於清華丙組（交大大會考多數題目、部分延伸題）。</p></header>
+<section id="review"><h2>相關微積分知識</h2><div class="kbox"><h4>答題格式</h4><div>先明確寫「正確／不正確」。不正確 → 給<b>具體反例</b>並驗證它滿足假設、不滿足結論；正確 → 用定理證明。</div></div><div class="kbox"><h4>可微 ⇒ 連續，反之不然</h4><div>\(f(x)-f(a)=\frac{f(x)-f(a)}{x-a}(x-a)\to0\)。反例 \(|x|\)。</div><div class="refs">用到的題目：<a href="topic-t2.html#N110-2A">N110-2A</a><a href="topic-t2.html#N114-2B">N114-2B</a><a href="topic-t2.html#E2-2">E2-2</a></div></div><div class="kbox"><h4>均值定理 (MVT) 與 Rolle 定理</h4><div>\(f\) 在 \([a,b]\) 連續、\((a,b)\) 可微 ⇒ \(\exists c\in(a,b)\)：\(f(b)-f(a)=f'(c)(b-a)\)。推論：\(f'=0\) 於<b>區間</b>上 ⇒ 常數；\(f'\ge0\) ⇒ 遞增。定義域不連通時（如 \(\mathbb R\setminus\{0\}\)）常數可以不同。</div><div class="refs">用到的題目：<a href="topic-t2.html#N112-1A">N112-1A</a><a href="topic-t2.html#N115-2A">N115-2A</a><a href="topic-t2.html#N107-2">N107-2</a><a href="topic-t2.html#E2-1">E2-1</a><a href="topic-t3.html#E3-3">E3-3</a></div></div><div class="kbox"><h4>中間值定理 (IVT)</h4><div>\(f\) 在 \([a,b]\) 連續，\(k\) 介於 \(f(a),f(b)\) 之間 ⇒ \(\exists c\)：\(f(c)=k\)。推論：區間上連續一對一 ⇒ 嚴格單調。</div><div class="refs">用到的題目：<a href="topic-t2.html#N107-2">N107-2</a><a href="topic-t2.html#N111-1B">N111-1B</a><a href="topic-t3.html#N109-4">N109-4</a></div></div><div class="kbox"><h4>反函數定理</h4><div>\(f\) 在區間上連續、嚴格單調，在 \(a\) 可微且 \(f'(a)\neq0\) ⇒ \(f^{-1}\) 在 \(f(a)\) 可微，\((f^{-1})'(f(a))=\frac1{f'(a)}\)。\(f'(a)=0\) 時 \(f^{-1}\) 不可微（如 \(x^3\)）；\(f\) 不可微時 \(f^{-1}\) 仍可能可微（如 \(x^{1/3}\)）。</div><div class="refs">用到的題目：<a href="topic-t2.html#N112-1B">N112-1B</a><a href="topic-t2.html#N115-2B">N115-2B</a><a href="topic-t3.html#N107-5">N107-5</a><a href="topic-t3.html#N109-4">N109-4</a></div></div><div class="kbox"><h4>奇偶性與微分</h4><div>奇函數的導數是偶函數，偶函數的導數是奇函數（連鎖律）。</div><div class="refs">用到的題目：<a href="topic-t2.html#N114-2A">N114-2A</a></div></div></section>
+<section id="nthu"><h2>清華丙組考古題（研究所程度）</h2><article class="prob" id="N115-2B"><div class="meta"><span class="tag pid">N115-2B</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 115 學年度 生醫院丙組 微積分｜第 2(B) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/115/0601.pdf">原卷</a> · <a href="pdf/nthu_115.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(5%) 若函數 \(g:\mathbb R\to\mathbb R\) 為一對一函數，且 \(g\) 於 \(x=0\) 不可微，則其反函數 \(g^{-1}\) 於 \(g(0)\) 不可微。</div><details><summary>詳解</summary><p><b>不正確。</b>反例：\(g(x)=x^{1/3}\)（實立方根），是 \(\mathbb R\to\mathbb R\) 的一對一且映成函數。\(g\) 在 0 不可微：\(\frac{g(h)-g(0)}h=h^{-2/3}\to+\infty\)。</p><p>但 \(g^{-1}(y)=y^3\) 處處可微，\((g^{-1})'(0)=0\)，所以 \(g^{-1}\) 在 \(g(0)=0\) 可微。</p><p>對照的正確定理（<b>反函數定理</b>）：若 \(g\) 連續且嚴格單調、在 \(a\) 可微且 \(g'(a)\neq0\)，則 \(g^{-1}\) 在 \(g(a)\) 可微，且 \((g^{-1})'(g(a))=\frac1{g'(a)}\)。\(g'(a)=0\) 或不可微時要另外判斷。</p></details></article><article class="prob" id="N115-2A"><div class="meta"><span class="tag pid">N115-2A</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 115 學年度 生醫院丙組 微積分｜第 2(A) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/115/0601.pdf">原卷</a> · <a href="pdf/nthu_115.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(5%) 試問下列敘述是否正確？請說明原因。若 \(f,g:(0,1)\to\mathbb R\) 為可微分函數且 \(f'(x)\ge g'(x)\)，\(\forall x\in(0,1)\)，則 \(f(x)\ge g(x)\)，\(\forall x\in(0,1)\)。</div><details><summary>詳解</summary><p><b>不正確。</b>反例：\(f(x)=x\)，\(g(x)=x+1\)，則 \(f'=g'=1\)，但 \(f(x)<g(x)\)。</p><p>原因：\(f'\ge g'\) 只能推得 \((f-g)'\ge0\)，由均值定理 \(f-g\) 遞增，但無法決定 \(f-g\) 的正負（差一個常數就是反例）。若再加上「某點 \(a\) 有 \(f(a)\ge g(a)\)」，才能推得 \(x\ge a\) 時 \(f\ge g\)。</p></details></article><article class="prob" id="N114-2B"><div class="meta"><span class="tag pid">N114-2B</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 114 學年度 生醫院丙組 微積分｜第 2(B) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/114/0601.pdf">原卷</a> · <a href="pdf/nthu_114.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(8%) 若函數 \(g:(-1,1)\to\mathbb R\) 滿足 \(g(x^2)\) 於 \(x=0\) 可微分，則 \(g(x)\) 於 \(x=0\) 可微分。</div><details><summary>詳解</summary><p><b>不正確。</b>反例：\(g(x)=|x|\)。則 \(g(x^2)=x^2\)，在 0 可微（導數 0）；但 \(|x|\) 在 0 的左導數 \(-1\)、右導數 \(+1\)，不可微。</p><p>原因：連鎖律的方向是「\(g\) 可微 ⇒ \(g(x^2)\) 可微」，反方向不成立；而且 \(x^2\ge0\)，\(g(x^2)\) 只用到 \(g\) 在 \([0,1)\) 的值，完全看不到 \(x<0\) 的行為。</p></details></article><article class="prob" id="N114-2A"><div class="meta"><span class="tag pid">N114-2A</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 114 學年度 生醫院丙組 微積分｜第 2(A) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/114/0601.pdf">原卷</a> · <a href="pdf/nthu_114.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(7%) 若 \(f:\mathbb R\to\mathbb R\) 為可微分函數且其為奇函數 (odd function)，則其導函數 \(f'\) 亦為一奇函數。</div><details><summary>詳解</summary><p><b>不正確</b>（\(f'\) 其實是偶函數）。</p><p>證明：\(f(-x)=-f(x)\)，兩邊對 \(x\) 微分（左邊用連鎖律）：\(-f'(-x)=-f'(x)\)，所以 \(f'(-x)=f'(x)\)。</p><p>反例：\(f(x)=x\) 是奇函數，\(f'\equiv1\)，而 \(f'(-1)=1\neq-f'(1)=-1\)，不是奇函數。</p></details></article><article class="prob" id="N112-1B"><div class="meta"><span class="tag pid">N112-1B</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 112 學年度 生醫院丙組 微積分｜第 1(B) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/112/0601.pdf">原卷</a> · <a href="pdf/nthu_112.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(7%) 假設函數 \(g:[-1,1]\to[-1,1]\) 為一對一 (one-to-one) 函數且 \(g(0)=0\)。若 \(g(x)\) 在 \(x=0\) 可微分，則其反函數 \(g^{-1}(x)\) 在 \(x=0\) 可微分。</div><details><summary>詳解</summary><p><b>不正確。</b>反例：\(g(x)=x^3\)，在 \([-1,1]\to[-1,1]\) 一對一且映成，\(g(0)=0\)，處處可微。但 \(g^{-1}(y)=y^{1/3}\)，在 0 的差商 \(y^{-2/3}\to\infty\)，不可微。</p><p>原因：反函數微分公式 \((g^{-1})'(g(a))=\frac1{g'(a)}\) 要求 \(g'(a)\neq0\)；這裡 \(g'(0)=0\)，反函數圖形在 0 有垂直切線。</p></details></article><article class="prob" id="N112-1A"><div class="meta"><span class="tag pid">N112-1A</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 112 學年度 生醫院丙組 微積分｜第 1(A) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/112/0601.pdf">原卷</a> · <a href="pdf/nthu_112.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(8%) 若函數 \(f,g:\mathbb R\to\mathbb R\) 滿足 \(f'(x)=g'(x)\)，\(\forall x\in(-\infty,0)\cup(0,\infty)\)，則存在一常數 \(C\) 使得 \(f(x)=g(x)+C\)，\(\forall x\in(-\infty,0)\cup(0,\infty)\)。</div><details><summary>詳解</summary><p><b>不正確</b>（題目沒有要求 \(f,g\) 在 0 連續）。</p><p>反例：\(f(x)=1\)（\(x>0\)）、\(-1\)（\(x<0\)）、\(f(0)=0\)；\(g\equiv0\)。則 \(x\neq0\) 時 \(f'=0=g'\)，但 \(f-g\) 取值 \(\pm1\)，不是常數。</p><p>正確的部分：在每個區間 \((-\infty,0)\)、\((0,\infty)\) 上分別用均值定理，\((f-g)'=0\Rightarrow f-g\) 為常數，但兩個常數可以不同（定義域不連通）。若另外假設 \(f,g\) 在 0 連續（例如題目若是在 \(\mathbb R\) 上可微），兩邊常數會被接起來，敘述就變成正確。<br><span class="note">備註：此題的關鍵在題面是否要求在 0 連續；照字面判斷為假。</span></p></details></article><article class="prob" id="N111-4"><div class="meta"><span class="tag pid">N111-4</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 111 學年度 生醫院丙組 微積分｜第 4 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/111/0601.pdf">原卷</a> · <a href="pdf/nthu_111.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(10%) 給定函數 \(f(x)=\displaystyle\int_{-1}^x\frac{t^3}{2+\sin^4t}dt\)，\(x\in[-1,2]\)。試問下列敘述是否正確？請說明原因。(A) (5%) \(f\) 在 \([-1,0]\) 區間是遞減；在 \([0,2]\) 區間為遞增。(B) (5%) \(f(2)\) 是絕對最大值 (absolute maximum value)。</div><details><summary>詳解</summary><p>被積函數連續（分母介於 2 與 3），由<b>微積分基本定理</b> \(f'(x)=\frac{x^3}{2+\sin^4x}\)。</p><p>(A) <b>正確。</b>分母恆正，\(f'\) 與 \(x^3\) 同號：\(x<0\) 時 \(f'<0\)，\(x>0\) 時 \(f'>0\)。由均值定理，\(f\) 在 \([-1,0]\) 遞減、\([0,2]\) 遞增。</p><p>(B) <b>正確。</b>\(f\) 先減後增，最大值只會在端點：\(\max\{f(-1),f(2)\}\)，\(f(-1)=0\)。</p><p>\(f(2)=\int_{-1}^1\frac{t^3}{2+\sin^4t}dt+\int_1^2\frac{t^3}{2+\sin^4t}dt\)。第一項被積函數是奇函數（\(\sin^4\) 偶、\(t^3\) 奇），積分為 0；第二項被積函數 \(>0\)。所以 \(f(2)>0=f(-1)\)，\(f(2)\) 是絕對最大值。</p></details></article><article class="prob" id="N111-1B"><div class="meta"><span class="tag pid">N111-1B</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 111 學年度 生醫院丙組 微積分｜第 1(B) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/111/0601.pdf">原卷</a> · <a href="pdf/nthu_111.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(5%) 若函數 \(g:[a,b]\to\mathbb R\) 為一對一 (one-to-one) 函數且 \(g(a)<g(b)\)，則其反函數 \(g^{-1}\) 為遞增函數。</div><details><summary>詳解</summary><p><b>照題面（沒有說 \(g\) 連續）：不正確。若 \(g\) 連續，則正確。</b>考場上兩種情況都寫最保險。<br><span class="note">備註：題面未寫連續，這是歧義題。</span></p><p>(1) 未假設連續的反例：\(g:[0,2]\to\mathbb R\)，\(g(x)=x+1\)（\(0\le x<1\)）、\(g(x)=x-1\)（\(1\le x<2\)）、\(g(2)=2\)。三段值域 \([1,2)\)、\([0,1)\)、\(\{2\}\) 互不重疊，\(g\) 一對一，且 \(g(0)=1<g(2)=2\)。但 \(g^{-1}(0.5)=1.5\)、\(g^{-1}(1.2)=0.2\)：\(0.5<1.2\) 卻 \(g^{-1}(0.5)>g^{-1}(1.2)\)，所以 \(g^{-1}\) 不遞增。</p><p>(2) 若 \(g\) 連續：區間上連續且一對一的函數必嚴格單調（若不然，有 \(x_1<x_2<x_3\) 使 \(g(x_2)\) 不介於 \(g(x_1)\)、\(g(x_3)\) 之間，由<b>中間值定理</b>會有兩個不同點函數值相同，矛盾）。又 \(g(a)<g(b)\)，所以 \(g\) 嚴格遞增。</p><p>此時若 \(y_1<y_2\)，記 \(y_i=g(x_i)\)。若 \(x_1\ge x_2\)，則 \(y_1\ge y_2\)，矛盾；所以 \(x_1<x_2\)，即 \(g^{-1}\) 遞增。</p></details></article><article class="prob" id="N111-1A"><div class="meta"><span class="tag pid">N111-1A</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 111 學年度 生醫院丙組 微積分｜第 1(A) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/111/0601.pdf">原卷</a> · <a href="pdf/nthu_111.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(5%) 若函數 \(f:\mathbb R\to\mathbb R\) 為一遞增函數，則函數 \(f^2\) 亦為遞增函數。</div><details><summary>詳解</summary><p><b>不正確。</b>反例：\(f(x)=x\) 遞增，但 \(f^2(x)=x^2\) 在 \(x<0\) 遞減（\(f^2(-2)=4>f^2(-1)=1\)）。</p><p>補充：若 \(f\ge0\) 且遞增，則 \(f^2\) 遞增（\(0\le a\le b\Rightarrow a^2\le b^2\)）。符號改變時平方會把順序翻過來。</p></details></article><article class="prob" id="N110-2B"><div class="meta"><span class="tag pid">N110-2B</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 110 學年度 生命科學院丙組 微積分｜第 2(B) 題</span> <a href="https://yamol.tw/exam-110%E5%B9%B4++110+%E5%9C%8B%E7%AB%8B%E6%B8%85%E8%8F%AF%E5%A4%A7%E5%AD%B8%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E5%85%A5%E5%AD%B8%E8%A9%A6%E9%A1%8C_%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E9%99%A2%E4%B8%99%E7%B5%84%E5%BE%AE%E7%A9%8D%E5%88%861045-104516.htm">原卷</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(5%) 若函數 \(f\) 與 \(g\) 在某一點 \(c\) 為連續，則函數 \(fg\) 在 \(c\) 點連續。</div><details><summary>詳解</summary><p>正確。由極限的乘法律：\(\lim_{x\to c}f(x)g(x)=\lim f(x)\cdot\lim g(x)=f(c)g(c)\)。</p><p>以定義證明：\(|fg(x)-fg(c)|\le|f(x)||g(x)-g(c)|+|g(c)||f(x)-f(c)|\)，而 \(f\) 在 \(c\) 附近有界（連續），兩項都 \(\to0\)。</p></details></article><article class="prob" id="N110-2A"><div class="meta"><span class="tag pid">N110-2A</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 110 學年度 生命科學院丙組 微積分｜第 2(A) 題</span> <a href="https://yamol.tw/exam-110%E5%B9%B4++110+%E5%9C%8B%E7%AB%8B%E6%B8%85%E8%8F%AF%E5%A4%A7%E5%AD%B8%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E5%85%A5%E5%AD%B8%E8%A9%A6%E9%A1%8C_%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E9%99%A2%E4%B8%99%E7%B5%84%E5%BE%AE%E7%A9%8D%E5%88%861045-104516.htm">原卷</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(5%) 試判斷下列敘述是否正確並說明原因（題幹依阿摩轉錄）：若函數在定義域中的 \(a\) 點為連續，則 \(f\) 在 \(a\) 點可微分。</div><details><summary>詳解</summary><p>不正確。反例：\(f(x)=|x|\) 在 0 連續，但左導數 \(-1\)、右導數 \(1\)，不可微。</p><p>正確的方向是「可微 ⇒ 連續」：\(f(x)-f(a)=\frac{f(x)-f(a)}{x-a}(x-a)\to f'(a)\cdot0=0\)。</p></details></article><article class="prob" id="N107-2"><div class="meta"><span class="tag pid">N107-2</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 107 學年度 生醫院丙組 微積分｜第 2 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=83038&amp;iDP=48048&amp;iS=260">原卷</a> · <a href="pdf/nthu_107.pdf">備份</a> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">(10%) 給定函數 \(f(x)=\frac15x^5-x^4+2x^3-2x^2+5x-3\)。(A) 證明存在一實數 \(c\) 滿足 \(f(c)=0\)。(B) 試問該實數 \(c\) 是否唯一？</div><details><summary>詳解</summary><p>(A) \(f\) 是多項式，在 \(\mathbb R\) 上連續。\(f(0)=-3<0\)，\(f(1)=\frac15-1+2-2+5-3=\frac65>0\)。由<b>中間值定理</b>，存在 \(c\in(0,1)\) 使 \(f(c)=0\)。</p><p>(B) 唯一。\(f'(x)=x^4-4x^3+6x^2-4x+5=(x-1)^4+4\ge4>0\)（展開 \((x-1)^4=x^4-4x^3+6x^2-4x+1\)）。</p><p>\(f'>0\) 處處成立，由<b>均值定理</b>，若 \(a<b\) 則 \(f(b)-f(a)=f'(\xi)(b-a)>0\)，所以 \(f\) 嚴格遞增，最多一個零點。結合 (A)，零點恰好一個。</p></details></article></section>
+<section id="ext"><h2>延伸練習（自編，非考古題）</h2><article class="prob" id="E2-1"><div class="meta"><span class="tag pid">E2-1</span><span class="tag d-研究所程度">研究所程度</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">判斷：若 \(f\) 在 \([a,b]\) 連續、在 \((a,b)\) 可微，且 \(f'(x)\neq0\) 對所有 \(x\in(a,b)\)，則 \(f\) 在 \([a,b]\) 為一對一。</div><details><summary>詳解</summary><p><b>正確。</b>反證：若有 \(c<d\) 使 \(f(c)=f(d)\)，由 <b>Rolle 定理</b>存在 \(\xi\in(c,d)\) 使 \(f'(\xi)=0\)，矛盾。</p></details></article><article class="prob" id="E2-2"><div class="meta"><span class="tag pid">E2-2</span><span class="tag d-基礎">基礎</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">判斷：若 \(f,g\) 在 \(x=0\) 皆不可微，則 \(f+g\) 在 \(x=0\) 不可微。</div><details><summary>詳解</summary><p><b>不正確。</b>反例 \(f=|x|\)，\(g=-|x|\)，\(f+g\equiv0\) 可微。</p><p>正確的是「可微＋不可微＝不可微」：若 \(f\) 與 \(f+g\) 皆可微，則 \(g=(f+g)-f\) 可微。</p></details></article><article class="prob" id="E2-3"><div class="meta"><span class="tag pid">E2-3</span><span class="tag d-基礎">基礎</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">判斷：若 \(f\) 在 \(a\) 連續，則 \(|f|\) 在 \(a\) 連續；反過來，若 \(|f|\) 在 \(a\) 連續，則 \(f\) 在 \(a\) 連續。</div><details><summary>詳解</summary><p>前半正確：\(\big||f(x)|-|f(a)|\big|\le|f(x)-f(a)|\)（反向三角不等式）。</p><p>後半不正確：\(f=1\)（\(x\ge0\)）、\(-1\)（\(x<0\)），\(|f|\equiv1\) 連續，但 \(f\) 在 0 不連續。</p></details></article><article class="prob" id="E2-4"><div class="meta"><span class="tag pid">E2-4</span><span class="tag d-研究所程度">研究所程度</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">判斷敘述真偽（反例與定理）</span></div>
+<div class="stmt">判斷：若 \(f\) 在 \([0,1]\) 連續且 \(\int_0^1f(x)^2dx=0\)，則 \(f\equiv0\)。</div><details><summary>詳解</summary><p><b>正確。</b>反證：設 \(f(x_0)^2=2c>0\)，由連續性存在長度 \(\delta>0\) 的區間 \(I\ni x_0\) 使 \(f^2\ge c\)；又 \(f^2\ge0\)，所以 \(\int_0^1f^2\ge c\delta>0\)，矛盾。</p><p>連續是關鍵：只在一點取值 1、其餘為 0 的函數，積分也是 0。</p></details></article></section>
+<section id="nycu-rel"><h2>同主題的交大大會考題（進階，另見專區）</h2><p class="chips"><a href="nycu.html#Y114F-11">Y114F-11</a></p></section></main><footer class="site" id="refs"><h2>聲明與來源</h2><div class="disclaimer">
+<p><strong>免責聲明</strong>：本站是個人整理的學習筆記，僅供教育與自我複習使用，<strong>不是</strong>清華大學、陽明交通大學或任何機構的官方解答。試題著作權屬原出題單位；解答為整理者自行撰寫，可能有誤，請以原卷與官方公告為準。</p>
+<p><strong>來源標示</strong>：每一題都標明學校、學年度、考試與題號，並連到原始試卷。清華 111、112、114、115 為清華圖書館官方公開考古題；107–109 取自第三方鏡像（大碩 get.com.tw）；110 取自第三方轉錄（阿摩 yamol），非原卷且部分缺圖；113 學年度清華「試題不公開」。交大題目取自陽明交大微積分教學資訊網。標示「延伸練習・自編，非考古題」者為整理者自編。整理日期 2026-12-09（台北時間）。</p>
+<p><strong>聯絡／勘誤</strong>：<a href="mailto:jasonliao1126@gmail.com">jasonliao1126@gmail.com</a></p></div>
+<h3>試卷來源</h3><ul><li>清華 107 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=83038&amp;iDP=48048&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_107.pdf">PDF</a></li><li>清華 108 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=84603&amp;iDP=56126&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_108.pdf">PDF</a></li><li>清華 109 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=88479&amp;iDP=60218&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_109.pdf">PDF</a></li><li>清華 110 學年度 生命科學院丙組 微積分：<a href="https://yamol.tw/exam-110%E5%B9%B4++110+%E5%9C%8B%E7%AB%8B%E6%B8%85%E8%8F%AF%E5%A4%A7%E5%AD%B8%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E5%85%A5%E5%AD%B8%E8%A9%A6%E9%A1%8C_%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E9%99%A2%E4%B8%99%E7%B5%84%E5%BE%AE%E7%A9%8D%E5%88%861045-104516.htm">原始來源</a>（第三方轉錄（阿摩 yamol），非原卷；部分題目缺圖）</li><li>清華 111 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/111/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_111.pdf">PDF</a></li><li>清華 112 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/112/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_112.pdf">PDF</a></li><li>清華 114 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/114/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_114.pdf">PDF</a></li><li>清華 115 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/115/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_115.pdf">PDF</a></li><li>陽明交大 114 學年度 微積分甲(一) 會考（A 卷）：<a href="https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724105815153.pdf">原始來源</a>（陽明交大微積分教學資訊網；答案 https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724105836814.pdf）；本站備份：<a href="pdf/nycu_114F_exam.pdf">PDF</a></li><li>陽明交大 114 學年度 微積分甲(二) 會考（A 卷）：<a href="https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724163627246.pdf">原始來源</a>（陽明交大微積分教學資訊網；答案 https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724163648152.pdf）；本站備份：<a href="pdf/nycu_114S_exam.pdf">PDF</a></li>
+<li>清華圖書館考古題索引：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/ls.html">連結</a></li>
+<li>清華 115 學年度碩士班招生簡章：<a href="https://adms.site.nthu.edu.tw/p/404-1207-297604.php?Lang=zh-tw">招生公告</a></li>
+<li>清華 116 學年度碩士班招生簡章：<a href="https://adms.site.nthu.edu.tw/p/406-1207-317484,r1259.php?Lang=zh-tw">招生公告</a>、<a href="https://adms.site.nthu.edu.tw/var/file/207/1207/img/813069005.pdf">簡章 PDF</a>；生醫學院 116 考科調整公告：<a href="https://cls.site.nthu.edu.tw/p/406-1469-301010,r7381.php?Lang=zh-tw">連結</a></li>
+<li>陽明交大微積分會考考古題：<a href="https://calculus.math.nycu.edu.tw/calculusmath/ch/app/folder/39535">連結</a></li>
+<li>交叉參考（非逐題來源）：朱式幸福 <a href="https://chu246.blogspot.com/2026/09/115_0299116456.html">115 詳解</a>、<a href="https://chu246.blogspot.com/2026/02/114_4.html">114 詳解</a>、<a href="https://chu246.blogspot.com/2024/03/112_23.html">112 詳解</a></li></ul>
+<p>本站：<a href="https://pigon2233.github.io/">pigon2233.github.io</a>　·　儲存庫：<a href="https://github.com/pigon2233/calculus-notes">github.com/pigon2233/calculus-notes</a></p></footer><script>(function(){function o(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.querySelector("details");if(d)d.open=true;el.scrollIntoView();}window.addEventListener("hashchange",o);o();})();</script></body></html>

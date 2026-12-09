@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>極限與黎曼和｜清華丙組微積分筆記</title><meta name="description" content="極限與黎曼和：清華生醫院丙組微積分考古題詳解與相關定理">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}
+body{
+  margin:0;
+  background:#0d1117;
+  color:#e6edf3;
+  font-family:"Noto Sans CJK TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  font-size:18px;
+  line-height:1.95;
+}
+button,input,select{font:inherit;color:inherit;border:1px solid #30363d;border-radius:7px;background:#161b22}
+button{padding:8px 13px;cursor:pointer}button:hover{background:#21262d}button.active{background:#238636;color:#fff;border-color:#238636}
+a{color:#5eead4;overflow-wrap:anywhere}
+a:hover{color:#99f6e4}
+.topnav{position:sticky;top:0;z-index:20;background:#010409;border-bottom:1px solid #30363d;padding:12px 28px 14px}
+.topnav .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;max-width:1180px;margin:0 auto}
+.topnav .brand{min-width:10em}
+.topnav .kicker{font-size:12px;letter-spacing:.11em;color:#3ee089;margin:0 0 2px}
+.topnav .brand strong{display:block;font-size:18px;color:#e6edf3;font-weight:700;line-height:1.4}
+.topnav .groups{flex:1;display:flex;flex-direction:column;gap:7px}
+.topnav .group{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.topnav .glabel{font-size:12px;color:#8b9bab;margin-right:4px;min-width:3.2em}
+.topnav a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:20px;padding:4px 11px;background:#161b22;color:#5eead4}
+.topnav a:hover{background:#21262d;border-color:#3ee089;color:#99f6e4}
+.topnav a.current{background:#238636;color:#fff;border-color:#238636}
+.topnav .ext{margin-left:auto}
+main{padding:28px 48px 72px;max-width:1180px;margin:0 auto}
+header{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px 28px 22px;margin-bottom:28px}
+header h1{font-size:28px;line-height:1.5;margin:8px 0 10px;color:#f0f6fc}
+.kicker{font-size:13px;letter-spacing:.11em;color:#3ee089}
+.status{font-size:13px;color:#8b9bab}
+.page h2{font-size:27px;color:#3ee089;line-height:1.6;margin:40px 0 18px;padding-top:8px}
+.page h3{font-size:21px;line-height:1.7;border-left:4px solid #3ee089;padding-left:13px;margin:32px 0 16px;color:#f0f6fc}
+.page p{margin:16px 0 22px}.page strong{color:#7ee0a3}
+code,kbd,samp{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK TC",monospace;
+  font-size:.9em;
+  background:#010409;
+  color:#7ee0a3;
+  border:1px solid #30363d;
+  border-radius:5px;
+  padding:.1em .4em;
+}
+.page table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.8;margin:20px 0;background:#161b22;color:#e6edf3}
+.page th{background:#1c2a22;text-align:left;color:#7ee0a3;font-weight:650}
+.page th,.page td{padding:10px 12px;border:1px solid #30363d;vertical-align:top}
+.page tbody tr:nth-child(even) td{background:#12181f}
+.page tbody tr:hover td{background:#1a2330}
+.page ul,.page ol{padding-left:26px}.page li{margin:10px 0}
+.sectionnav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 22px}
+.sectionnav a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:20px;padding:4px 11px;background:#161b22;color:#5eead4}
+.sectionnav a:hover{background:#21262d}
+.tag{display:inline-block;font-size:12px;line-height:1;border-radius:10px;padding:3px 7px;margin:0 3px 2px 0;white-space:nowrap}
+.tag-f{background:#1a3d2e;color:#7ee0a3}.tag-l{background:#3d3416;color:#f0d48a}.tag-v{background:#163042;color:#9cd7f0}
+.callout{background:#161b22;border-left:3px solid #3ee089;padding:12px 18px;margin:20px 0;color:#e6edf3}
+.filter{width:100%;max-width:420px;padding:8px 10px;font-size:16px;margin:8px 0 16px}
+.barwrap{margin:8px 0 18px}.barrow{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.track{background:#21262d;border-radius:4px;height:16px;overflow:hidden;display:flex}
+.seg{height:100%}.seg-f{background:#238636}.seg-l{background:#3ee089}.seg-v{background:#58a6ff}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:8px 0 28px}
+a.card, .card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:#161b22;border:1px solid #30363d;border-radius:12px;text-decoration:none;color:inherit}
+a.card:hover{background:#1c2330;border-color:#3ee089}
+.card .ck{font-size:12px;letter-spacing:.08em;color:#8b9bab}
+.card h3{margin:0;font-size:20px;color:#f0f6fc;border:0;padding:0}
+.card p{margin:0;font-size:15px;color:#c9d1d9}
+footer.site{margin-top:40px;padding-top:16px;border-top:1px solid #30363d;font-size:14px;color:#8b9bab}
+@media(max-width:900px){
+.topnav{padding:10px 16px}main{padding:20px 16px 56px}
+body{font-size:17px}.page h2{font-size:24px}.page h3{font-size:20px}
+.page table{display:block;overflow-x:auto;font-size:14px}.page th,.page td{min-width:110px;padding:10px}
+header h1{font-size:24px}.cards{grid-template-columns:1fr}
+.topnav .ext{margin-left:0}
+}
+@media print{
+.topnav,.filter,.sectionnav{display:none!important}
+main{padding:0;max-width:none}body{background:#fff;color:#111;font-size:11pt}
+a{color:#0645ad}.page h2,.page h3,header h1,.kicker,.topnav .kicker{color:#111}
+.page table{display:table;font-size:9pt;background:#fff;color:#111}a.card{break-inside:avoid}
+.page th,.page td{border-color:#ccc}.page th{background:#eee;color:#111}
+}
+
+/* ---- v3: details, toc, sources, footer ---- */
+details{margin:10px 0}
+details>summary{cursor:pointer;font-weight:600;color:#e6edf3;padding:8px 12px;background:#161b22;border:1px solid #30363d;border-radius:8px;line-height:1.7}
+details>summary:hover{background:#21262d}
+details[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+details>.dbody,details.q>*:not(summary){margin-left:0}
+details.q{border:1px solid #30363d;border-radius:8px;background:#161b22}
+details.q>summary{background:#1c232c;border:0;border-radius:8px}
+details.q[open]>summary{border-bottom:1px solid #30363d}
+details.q>div,details.q>p,details.q>details{margin-left:14px;margin-right:14px}
+details.inner>summary{font-weight:500;background:#12181f}
+.qtag{display:inline-block;background:#238636;color:#fff;border-radius:10px;padding:1px 9px;font-size:13px;margin-right:8px;white-space:nowrap}
+.qmeta{font-size:14px;color:#8b9bab;margin:10px 14px}
+.qans{background:#122018;border-left:3px solid #3ee089;padding:6px 14px;margin:10px 14px}
+.qans h4,.page h4{margin:10px 0 6px;font-size:17px;color:#7ee0a3}
+.toc{max-width:980px;margin:0 0 24px}
+.toc ul{list-style:none;padding:8px 14px;margin:0;columns:2;column-gap:28px;background:#161b22;border:1px solid #30363d;border-top:0;border-radius:0 0 8px 8px}
+.toc li{margin:3px 0;font-size:15px;line-height:1.6;break-inside:avoid}.toc li.l3{margin-left:14px;font-size:14px}
+.toc a{text-decoration:none}
+.src{font-size:14px;line-height:1.8;color:#c9d1d9;background:#161b22;border:1px dashed #3d4a3f;border-radius:8px;padding:8px 14px;margin:14px 0 26px}
+.sup{display:inline-block;font-size:12px;background:#3d3416;color:#f0d48a;border-radius:8px;padding:1px 7px;margin:0 3px;white-space:nowrap}
+.warn{display:inline-block;font-size:12px;background:#3a1a1a;color:#ffb4b4;border-radius:8px;padding:1px 7px;margin:0 3px;white-space:nowrap}
+.mnemonic{background:#2a2412;border-left:4px solid #d1a73b;padding:8px 14px;margin:14px 0;font-weight:600;color:#f0d48a}
+a.qref{font-size:.92em;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.chips a{font-size:13px;text-decoration:none;border:1px solid #30363d;border-radius:14px;padding:2px 10px;background:#161b22;color:#5eead4}
+.chips a:hover{background:#21262d}
+img{max-width:100%;height:auto}
+footer.site{margin-top:48px;padding-top:6px;border-top:2px solid #30363d;font-size:15px;color:#c9d1d9}
+footer.site h2{font-size:21px;margin:22px 0 10px;color:#3ee089}footer.site h3{font-size:17px;margin:18px 0 8px;border:0;padding:0;color:#f0f6fc}
+footer.site ul{padding-left:22px}footer.site li{margin:8px 0;line-height:1.8}
+.disclaimer{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:6px 16px;color:#e6edf3}
+@media(max-width:900px){.toc ul{columns:1}details.q>div,details.q>p,details.q>details{margin-left:8px;margin-right:8px}}
+@media print{details>*{display:block!important}details>summary{background:none;border:0;color:#111}.toc{display:none}footer.site,footer.site h2,footer.site h3,.disclaimer{color:#111;background:#fff;border-color:#ccc}}
+
+/* ---- security-notes extras ---- */
+.legal{background:#2a1717;border-left:4px solid #f87171;padding:12px 18px;margin:20px 0;color:#ffd7d7}
+.legal strong{color:#fecaca}
+ol.steps{list-style:none;padding-left:0;counter-reset:step;margin:16px 0}
+ol.steps>li{position:relative;padding:14px 18px 14px 64px;margin:12px 0;background:#161b22;border:1px solid #30363d;border-radius:10px}
+ol.steps>li::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:18px;width:32px;height:32px;border-radius:50%;background:#122018;color:#3ee089;border:1px solid #3ee089;font-size:14px;font-weight:700;line-height:30px;text-align:center}
+ol.steps>li h3{margin:0 0 8px;border:0;padding:0;font-size:19px;color:#f0f6fc}
+ol.steps>li p:last-child{margin-bottom:0}
+.case{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:6px 20px 16px;margin:16px 0}
+.case h3{margin-top:18px}
+.case .official{font-size:14px;color:#8b9bab;margin:8px 0 0}
+.page table.res{font-size:15px}
+.page table.res th:first-child,.page table.res td:first-child{white-space:nowrap}
+
+.prob{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px 18px;margin:16px 0;scroll-margin-top:110px}
+.prob .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:.86rem}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.8rem;border:1px solid #30363d;background:#0d1117;color:#c9d1d9}
+.tag.d-基礎{border-color:#3ee089;color:#3ee089}.tag.d-研究所程度{border-color:#5eead4;color:#5eead4}.tag.d-進階{border-color:#f0883e;color:#f0883e}
+.tag.ext{border-color:#d2a8ff;color:#d2a8ff}.tag.pid{font-family:ui-monospace,monospace}
+.prob details{margin-top:10px;border-top:1px dashed #30363d;padding-top:8px}
+.prob summary{cursor:pointer;color:#3ee089;font-weight:600}
+.prob details p{margin:.55em 0}
+.note{color:#f0883e;font-weight:600}.key{display:inline-block;margin-left:6px;color:#3ee089;font-weight:600}
+.kbox{background:#11161d;border-left:3px solid #3ee089;padding:10px 14px;margin:12px 0;border-radius:6px}
+.kbox h4{margin:0 0 6px;color:#e6edf3}.refs a{margin-right:8px;font-family:ui-monospace,monospace;font-size:.85rem}
+table.idx{border-collapse:collapse;width:100%;margin:10px 0}table.idx td,table.idx th{border:1px solid #30363d;padding:6px 8px;vertical-align:top}
+table.idx th{background:#161b22}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.chips a{display:inline-block;margin:3px 6px 3px 0;font-family:ui-monospace,monospace;font-size:.85rem}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script></head><body><nav class="topnav" aria-label="本站導覽"><div class="row"><div class="brand"><div class="kicker">CALCULUS NOTES</div><strong>清華生醫院丙組 微積分</strong></div>
+<div class="groups"><div class="group"><span class="glabel">頁面</span><a href="index.html">首頁</a><a href="knowledge.html">知識總覽</a><a href="years.html">依年份／考試</a><a href="topic-t1.html" aria-current="page">1. 極限與黎曼和</a><a href="topic-t2.html">2. 判斷敘述真偽</a><a href="topic-t3.html">3. 微分計算與應用</a><a href="topic-t4.html">4. 積分技巧與微積分基本定理</a><a href="topic-t5.html">5. 積分應用與微分方程</a><a href="topic-t6.html">6. 數列與級數</a><a href="topic-t7.html">7. 多變數、向量與重積分</a><a href="nycu.html">交大大會考（進階）</a></div></div><div class="ext"><a href="https://pigon2233.github.io/">← 回主頁</a></div></div></nav><main><header class="hero"><div class="kicker">主題 1 / 7</div><h1>極限與黎曼和</h1><p>清華 10 題 · 延伸練習 3 題 · 相關交大大會考（進階）4 題</p><p>難度標籤：<span class="tag d-基礎">基礎</span> 低於考試程度、用來暖身；<span class="tag d-研究所程度">研究所程度</span> 相當於清華丙組考題（本站主要參考基準）；<span class="tag d-進階">進階</span> 難於清華丙組（交大大會考多數題目、部分延伸題）。</p></header>
+<section id="review"><h2>相關微積分知識</h2><div class="kbox"><h4>極限的 ε-δ 定義與極限律</h4><div>\(\lim_{x\to a}f(x)=L\iff\forall\varepsilon>0\ \exists\delta>0:\ 0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon\)。和、差、積、商（分母極限非 0）的極限等於極限的和差積商。連續函數可以「把極限搬進去」：\(\lim g(f(x))=g(\lim f(x))\)，若 \(g\) 在該點連續。</div><div class="refs">用到的題目：<a href="topic-t2.html#N110-2B">N110-2B</a><a href="topic-t1.html#N107-1">N107-1</a><a href="topic-t1.html#N115-1B">N115-1B</a></div></div><div class="kbox"><h4>夾擠定理</h4><div>若在 \(a\) 附近 \(g\le f\le h\) 且 \(\lim g=\lim h=L\)，則 \(\lim f=L\)。常用於 \(\sqrt[n]{a^n+b^n}\)、\(\frac{\sin x}x\)。</div><div class="refs">用到的題目：<a href="topic-t6.html#N108-7">N108-7</a><a href="topic-t1.html#N108-1">N108-1</a></div></div><div class="kbox"><h4>L'Hôpital 法則（條件！）</h4><div>若 \(f,g\) 在 \(a\) 的去心鄰域可微、\(g'\neq0\)，\(\frac fg\) 為 \(\frac00\) 或 \(\frac\infty\infty\) 型，且 \(\lim\frac{f'}{g'}\) <b>存在</b>（或為 \(\pm\infty\)），則 \(\lim\frac fg=\lim\frac{f'}{g'}\)。\(\lim\frac{f'}{g'}\) 不存在時不能下結論。</div><div class="refs">用到的題目：<a href="topic-t1.html#N107-1">N107-1</a><a href="topic-t1.html#N115-1B">N115-1B</a><a href="nycu.html#Y114F-6">Y114F-6</a><a href="topic-t1.html#E1-3">E1-3</a></div></div><div class="kbox"><h4>冪次型 \(f^g\)：取對數</h4><div>\(f^g=e^{g\ln f}\)（\(f>0\)），先求 \(g\ln f\) 的極限再用 \(e^t\) 連續。\(0^0,1^\infty,\infty^0\) 都這樣處理。</div><div class="refs">用到的題目：<a href="topic-t1.html#N107-1">N107-1</a><a href="topic-t1.html#N111-3">N111-3</a><a href="topic-t1.html#N115-1B">N115-1B</a><a href="topic-t1.html#E1-3">E1-3</a></div></div><div class="kbox"><h4>導數定義當極限</h4><div>\(\lim_{x\to a}\frac{f(x)-f(a)}{x-a}=f'(a)\)。看到這種形式直接認出是導數。</div><div class="refs">用到的題目：<a href="topic-t1.html#N114-1A">N114-1A</a><a href="topic-t1.html#N112-2">N112-2</a><a href="topic-t1.html#N109-1">N109-1</a></div></div><div class="kbox"><h4>黎曼和 → 定積分</h4><div>\(f\) 在 \([a,b]\) 連續 ⇒ 可積，且 \(\lim_{n\to\infty}\sum_{k=1}^nf\!\left(a+k\frac{b-a}n\right)\frac{b-a}n=\int_a^bf\)。辨識技巧：把和式寫成 \(\frac1n\sum h(\frac kn)\)。乘積的 \(n\) 次方根先取對數。</div><div class="refs">用到的題目：<a href="topic-t1.html#N115-1A">N115-1A</a><a href="topic-t1.html#N110-1">N110-1</a><a href="nycu.html#Y114F-7">Y114F-7</a><a href="topic-t1.html#E1-1">E1-1</a></div></div><div class="kbox"><h4>泰勒展開（含餘項）</h4><div>\(f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+R_n\)，Lagrange 餘項 \(R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}\)。處理 \(\frac{x-\sin x}{x^3}\) 等比 L'Hôpital 穩。</div><div class="refs">用到的題目：<a href="topic-t1.html#E1-2">E1-2</a></div></div></section>
+<section id="nthu"><h2>清華丙組考古題（研究所程度）</h2><article class="prob" id="N115-1B"><div class="meta"><span class="tag pid">N115-1B</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 115 學年度 生醫院丙組 微積分｜第 1(B) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/115/0601.pdf">原卷</a> · <a href="pdf/nthu_115.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(8%) 求下列極限：\(\displaystyle\lim_{x\to\infty}x^{1/x}\)。</div><details><summary>詳解</summary><p>\(x>0\) 時 \(x^{1/x}=\exp\frac{\ln x}x\)。\(\frac{\ln x}x\) 是 \(\frac\infty\infty\) 型，由 L'Hôpital：\(\lim\frac{1/x}1=0\)。</p><p>\(\exp\) 連續，所以極限 \(=e^0=\boxed1\)。</p></details></article><article class="prob" id="N115-1A"><div class="meta"><span class="tag pid">N115-1A</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 115 學年度 生醫院丙組 微積分｜第 1(A) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/115/0601.pdf">原卷</a> · <a href="pdf/nthu_115.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(12%) 求下列極限：\[\lim_{n\to\infty}\sum_{j=1}^n\frac{n}{(n+j)^2}\sin\!\left(2-\frac{n}{n+j}\right).\]</div><details><summary>詳解</summary><p>改寫成黎曼和：\(\frac{n}{(n+j)^2}=\frac1n\cdot\frac1{(1+j/n)^2}\)，\(\frac n{n+j}=\frac1{1+j/n}\)。所以和 \(=\sum_{j=1}^nh\!\left(\frac jn\right)\frac1n\)，\(h(x)=\dfrac{\sin\left(2-\frac1{1+x}\right)}{(1+x)^2}\)。</p><p>\(h\) 在 \([0,1]\) 連續，所以 Riemann 可積；上式是等分 \([0,1]\) 取右端點的黎曼和，分割寬度 \(\to0\) 時收斂到 \(\int_0^1h(x)dx\)。</p><p>令 \(u=2-\frac1{1+x}\)，\(du=\frac{dx}{(1+x)^2}\)；\(x=0\to u=1\)，\(x=1\to u=\frac32\)：\[L=\int_1^{3/2}\sin u\,du=\boxed{\cos1-\cos\tfrac32}\approx0.4696.\] 用 \(n=20000\) 數值檢驗，和約為 0.46955，吻合。</p></details></article><article class="prob" id="N114-1B"><div class="meta"><span class="tag pid">N114-1B</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 114 學年度 生醫院丙組 微積分｜第 1(B) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/114/0601.pdf">原卷</a> · <a href="pdf/nthu_114.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(5%) 求極限：\(\displaystyle\lim_{x\to0}\sum_{k=1}^\infty\frac{x^{k-1}}{k!}\)。</div><details><summary>詳解</summary><p>\(\sum_{k\ge1}\frac{x^{k-1}}{k!}=1+\frac x{2!}+\frac{x^2}{3!}+\cdots\)，由比值審斂法 \(\left|\frac{x^k/(k+1)!}{x^{k-1}/k!}\right|=\frac{|x|}{k+1}\to0\)，收斂半徑 \(\infty\)。</p><p>冪級數在收斂區間內部是連續函數，所以 \(x\to0\) 的極限等於代入 \(x=0\) 的值，即第一項 \(\frac1{1!}=\boxed1\)。</p><p>對照：\(x\ne0\) 時此級數 \(=\frac{e^x-1}x\)，而 \(\lim_{x\to0}\frac{e^x-1}x=(e^x)'|_0=1\)。</p></details></article><article class="prob" id="N114-1A"><div class="meta"><span class="tag pid">N114-1A</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 114 學年度 生醫院丙組 微積分｜第 1(A) 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/114/0601.pdf">原卷</a> · <a href="pdf/nthu_114.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(5%) 求極限：\(\displaystyle\lim_{x\to1}\frac{x^{1/5}-1}{x-1}\)。</div><details><summary>詳解</summary><p>這是 \(f(x)=x^{1/5}\) 在 \(x=1\) 的導數定義：\(\lim\frac{f(x)-f(1)}{x-1}=f'(1)\)。</p><p>\(f'(x)=\frac15x^{-4/5}\)，所以答案 \(\boxed{\frac15}\)。（也可用 L'Hôpital，\(\frac00\) 型，結果相同。）</p></details></article><article class="prob" id="N112-2"><div class="meta"><span class="tag pid">N112-2</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 112 學年度 生醫院丙組 微積分｜第 2 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/112/0601.pdf">原卷</a> · <a href="pdf/nthu_112.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(10%) 求極限（其中 \(\arctan:(-\infty,\infty)\to(-\frac\pi2,\frac\pi2)\) 為正切函數 \(\tan:(-\frac\pi2,\frac\pi2)\to(-\infty,\infty)\) 的反函數）：\[\lim_{x\to0}\frac{\arctan x}{x}.\]</div><details><summary>詳解</summary><p>令 \(\varphi(x)=\arctan x\)，\(\varphi(0)=0\)。所求極限正是導數定義 \(\lim\frac{\varphi(x)-\varphi(0)}{x-0}=\varphi'(0)\)。</p><p>反函數微分：由 \(\tan(\varphi(x))=x\)，兩邊微分得 \(\sec^2(\varphi)\varphi'=1\)，所以 \(\varphi'=\frac1{1+\tan^2\varphi}=\frac1{1+x^2}\)。（\(\tan\) 在 \((-\frac\pi2,\frac\pi2)\) 可微且導數 \(\sec^2>0\)，反函數定理保證 \(\varphi\) 可微。）</p><p>\(\varphi'(0)=\boxed1\)。</p></details></article><article class="prob" id="N111-3"><div class="meta"><span class="tag pid">N111-3</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 111 學年度 生醫院丙組 微積分｜第 3 題</span> <a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/111/0601.pdf">原卷</a> · <a href="pdf/nthu_111.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(10%) 求極限：\(\displaystyle\lim_{x\to0^+}x^{\left(x^{x+1}\right)}\)。</div><details><summary>詳解</summary><p>對 \(x>0\)：\(x^{(x^{x+1})}=\exp\left(x^{x+1}\ln x\right)=\exp\left(x^x\cdot x\ln x\right)\)。</p><p>已知 \(\lim_{x\to0^+}x\ln x=0\)（L'Hôpital）；又 \(x^x=e^{x\ln x}\to e^0=1\)。</p><p>指數 \(\to1\cdot0=0\)，由 \(\exp\) 連續，極限 \(=\boxed1\)。</p></details></article><article class="prob" id="N110-1"><div class="meta"><span class="tag pid">N110-1</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 110 學年度 生命科學院丙組 微積分｜第 1 題</span> <a href="https://yamol.tw/exam-110%E5%B9%B4++110+%E5%9C%8B%E7%AB%8B%E6%B8%85%E8%8F%AF%E5%A4%A7%E5%AD%B8%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E5%85%A5%E5%AD%B8%E8%A9%A6%E9%A1%8C_%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E9%99%A2%E4%B8%99%E7%B5%84%E5%BE%AE%E7%A9%8D%E5%88%861045-104516.htm">原卷</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(10%) 求極限 \[\lim_{n\to\infty}\left[\left(3+\tfrac2n\right)\left(3+\tfrac4n\right)\left(3+\tfrac6n\right)\cdots\left(3+\tfrac{2n}n\right)\right]^{1/n}.\]</div><details><summary>詳解</summary><p>取對數：\(\ln a_n=\frac1n\sum_{k=1}^n\ln\left(3+2\cdot\frac kn\right)\)，這是 \(h(x)=\ln(3+2x)\) 在 \([0,1]\) 的右端點黎曼和；\(h\) 連續，所以 \(\ln a_n\to\int_0^1\ln(3+2x)dx\)。</p><p>令 \(u=3+2x\)：\(\int_0^1\ln(3+2x)dx=\frac12\int_3^5\ln u\,du=\frac12[u\ln u-u]_3^5=\frac{5\ln5-3\ln3}2-1\)。</p><p>由 \(e^t\) 連續：\(\lim a_n=\exp\left(\frac{5\ln5-3\ln3}2-1\right)=\dfrac{5^{5/2}}{3^{3/2}e}=\boxed{\dfrac{25\sqrt{15}}{9e}}\approx3.958\)。數值檢驗一致。</p></details></article><article class="prob" id="N109-1"><div class="meta"><span class="tag pid">N109-1</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 109 學年度 生醫院丙組 微積分｜第 1 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=88479&amp;iDP=60218&amp;iS=260">原卷</a> · <a href="pdf/nthu_109.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(10%) 求極限 (limit)：\[\lim_{x\to0}\left(\frac1x\int_0^x(\cos t)^{2020}dt\right).\]</div><details><summary>詳解</summary><p>令 \(F(x)=\int_0^x(\cos t)^{2020}dt\)。被積函數連續，由<b>微積分基本定理</b> \(F'(x)=(\cos x)^{2020}\)，且 \(F(0)=0\)。</p><p>所求 \(=\lim_{x\to0}\frac{F(x)-F(0)}{x-0}=F'(0)=(\cos0)^{2020}=\boxed1\)。</p></details></article><article class="prob" id="N108-1"><div class="meta"><span class="tag pid">N108-1</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 108 學年度 生醫院丙組 微積分｜第 1 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=84603&amp;iDP=56126&amp;iS=260">原卷</a> · <a href="pdf/nthu_108.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(10%) 求極限 (limit)：\[\lim_{n\to\infty}\frac{\sin 1}{\cos\frac1{2^n}\cdot\cos\frac1{2^{n-1}}\cdots\cos\frac12}.\]</div><details><summary>詳解</summary><p>關鍵恆等式：\(\sin2t=2\sin t\cos t\)。令 \(P_n=\prod_{k=1}^n\cos\frac1{2^k}\)。</p><p>\(2^n\sin\frac1{2^n}\cdot P_n\)：反覆用 \(2\sin\frac1{2^k}\cos\frac1{2^k}=\sin\frac1{2^{k-1}}\)，由 \(k=n\) 往下乘到 \(k=1\)，得 \(2^n\sin\frac1{2^n}P_n=\sin1\)（可用數學歸納法嚴格證明）。</p><p>所以原式 \(=\dfrac{\sin1}{P_n}=2^n\sin\dfrac1{2^n}=\dfrac{\sin(1/2^n)}{1/2^n}\to\boxed1\)（\(\lim_{t\to0}\frac{\sin t}t=1\)）。</p></details></article><article class="prob" id="N107-1"><div class="meta"><span class="tag pid">N107-1</span><span class="tag d-研究所程度">研究所程度</span><span class="tag">清華 107 學年度 生醫院丙組 微積分｜第 1 題</span> <a href="https://master.get.com.tw/exam/Download.ashx?iP=83038&amp;iDP=48048&amp;iS=260">原卷</a> · <a href="pdf/nthu_107.pdf">備份</a> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">(10%) 求極限 (limit)：\[\lim_{x\to0^+} x^{\sin x}.\]</div><details><summary>詳解</summary><p>對 \(x>0\)，\(x^{\sin x}=e^{\sin x\,\ln x}\)。只要求出指數的極限，再用 \(e^t\) 的連續性。</p><p>\(\sin x\ln x=\dfrac{\sin x}{x}\cdot(x\ln x)\)。已知 \(\lim_{x\to0}\frac{\sin x}{x}=1\)；而 \(\lim_{x\to0^+}x\ln x=\lim\frac{\ln x}{1/x}\) 為 \(\frac{-\infty}{\infty}\) 型，由 L'Hôpital 法則 \(=\lim\frac{1/x}{-1/x^2}=\lim(-x)=0\)。</p><p>所以指數 \(\to1\cdot0=0\)，原式 \(=e^0=\boxed{1}\)。</p></details></article></section>
+<section id="ext"><h2>延伸練習（自編，非考古題）</h2><article class="prob" id="E1-1"><div class="meta"><span class="tag pid">E1-1</span><span class="tag d-研究所程度">研究所程度</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">求 \(\displaystyle\lim_{n\to\infty}\sum_{j=1}^n\frac{n}{n^2+j^2}\)。</div><details><summary>詳解</summary><p>\(\frac n{n^2+j^2}=\frac1n\cdot\frac1{1+(j/n)^2}\)，是 \(\frac1{1+x^2}\) 在 \([0,1]\) 的右端點黎曼和；被積函數連續，極限 \(=\int_0^1\frac{dx}{1+x^2}=\boxed{\frac\pi4}\)。</p></details></article><article class="prob" id="E1-2"><div class="meta"><span class="tag pid">E1-2</span><span class="tag d-進階">進階</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">求 \(\displaystyle\lim_{x\to0}\left(\frac1{\sin^2x}-\frac1{x^2}\right)\)。</div><details><summary>詳解</summary><p>通分：\(\frac{(x-\sin x)(x+\sin x)}{x^2\sin^2x}\)。</p><p><b>泰勒定理</b>（含餘項）：\(\sin x=x-\frac{x^3}6+R\)，\(|R|\le\frac{|x|^5}{120}\)。所以 \(x-\sin x=\frac{x^3}6+O(x^5)\)，\(x+\sin x=2x+O(x^3)\)，\(\sin^2x=x^2(1+O(x^2))\)。</p><p>分子 \(=\frac{x^4}3(1+O(x^2))\)，分母 \(=x^4(1+O(x^2))\)，極限 \(\boxed{\frac13}\)。</p></details></article><article class="prob" id="E1-3"><div class="meta"><span class="tag pid">E1-3</span><span class="tag d-研究所程度">研究所程度</span><span class="tag ext">延伸練習・自編，非考古題</span> <span class="tag">極限與黎曼和</span></div>
+<div class="stmt">求 \(\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}\)。</div><details><summary>詳解</summary><p>取對數：\(\frac{\ln\cos x}{x^2}\)（\(x\) 近 0 時 \(\cos x>0\)）。\(\frac00\) 型，L'Hôpital：\(\frac{-\tan x}{2x}\to-\frac12\)。</p><p>\(\exp\) 連續，極限 \(=e^{-1/2}=\boxed{\frac1{\sqrt e}}\)。</p></details></article></section>
+<section id="nycu-rel"><h2>同主題的交大大會考題（進階，另見專區）</h2><p class="chips"><a href="nycu.html#Y114F-6">Y114F-6</a><a href="nycu.html#Y114F-7">Y114F-7</a><a href="nycu.html#Y114F-12">Y114F-12</a><a href="nycu.html#Y114F-14">Y114F-14</a></p></section></main><footer class="site" id="refs"><h2>聲明與來源</h2><div class="disclaimer">
+<p><strong>免責聲明</strong>：本站是個人整理的學習筆記，僅供教育與自我複習使用，<strong>不是</strong>清華大學、陽明交通大學或任何機構的官方解答。試題著作權屬原出題單位；解答為整理者自行撰寫，可能有誤，請以原卷與官方公告為準。</p>
+<p><strong>來源標示</strong>：每一題都標明學校、學年度、考試與題號，並連到原始試卷。清華 111、112、114、115 為清華圖書館官方公開考古題；107–109 取自第三方鏡像（大碩 get.com.tw）；110 取自第三方轉錄（阿摩 yamol），非原卷且部分缺圖；113 學年度清華「試題不公開」。交大題目取自陽明交大微積分教學資訊網。標示「延伸練習・自編，非考古題」者為整理者自編。整理日期 2026-12-09（台北時間）。</p>
+<p><strong>聯絡／勘誤</strong>：<a href="mailto:jasonliao1126@gmail.com">jasonliao1126@gmail.com</a></p></div>
+<h3>試卷來源</h3><ul><li>清華 107 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=83038&amp;iDP=48048&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_107.pdf">PDF</a></li><li>清華 108 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=84603&amp;iDP=56126&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_108.pdf">PDF</a></li><li>清華 109 學年度 生醫院丙組 微積分：<a href="https://master.get.com.tw/exam/Download.ashx?iP=88479&amp;iDP=60218&amp;iS=260">原始來源</a>（第三方鏡像（大碩 get.com.tw））；本站備份：<a href="pdf/nthu_109.pdf">PDF</a></li><li>清華 110 學年度 生命科學院丙組 微積分：<a href="https://yamol.tw/exam-110%E5%B9%B4++110+%E5%9C%8B%E7%AB%8B%E6%B8%85%E8%8F%AF%E5%A4%A7%E5%AD%B8%E7%A2%A9%E5%A3%AB%E7%8F%AD%E8%80%83%E8%A9%A6%E5%85%A5%E5%AD%B8%E8%A9%A6%E9%A1%8C_%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E9%99%A2%E4%B8%99%E7%B5%84%E5%BE%AE%E7%A9%8D%E5%88%861045-104516.htm">原始來源</a>（第三方轉錄（阿摩 yamol），非原卷；部分題目缺圖）</li><li>清華 111 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/111/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_111.pdf">PDF</a></li><li>清華 112 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/112/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_112.pdf">PDF</a></li><li>清華 114 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/114/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_114.pdf">PDF</a></li><li>清華 115 學年度 生醫院丙組 微積分：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/115/0601.pdf">原始來源</a>（清華圖書館官方考古題）；本站備份：<a href="pdf/nthu_115.pdf">PDF</a></li><li>陽明交大 114 學年度 微積分甲(一) 會考（A 卷）：<a href="https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724105815153.pdf">原始來源</a>（陽明交大微積分教學資訊網；答案 https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724105836814.pdf）；本站備份：<a href="pdf/nycu_114F_exam.pdf">PDF</a></li><li>陽明交大 114 學年度 微積分甲(二) 會考（A 卷）：<a href="https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724163627246.pdf">原始來源</a>（陽明交大微積分教學資訊網；答案 https://calculus.math.nycu.edu.tw/userfiles/calculusmathch/files/20260724163648152.pdf）；本站備份：<a href="pdf/nycu_114S_exam.pdf">PDF</a></li>
+<li>清華圖書館考古題索引：<a href="https://www.lib.nthu.edu.tw/library/department/lrs/exam/ls/ls.html">連結</a></li>
+<li>清華 115 學年度碩士班招生簡章：<a href="https://adms.site.nthu.edu.tw/p/404-1207-297604.php?Lang=zh-tw">招生公告</a></li>
+<li>清華 116 學年度碩士班招生簡章：<a href="https://adms.site.nthu.edu.tw/p/406-1207-317484,r1259.php?Lang=zh-tw">招生公告</a>、<a href="https://adms.site.nthu.edu.tw/var/file/207/1207/img/813069005.pdf">簡章 PDF</a>；生醫學院 116 考科調整公告：<a href="https://cls.site.nthu.edu.tw/p/406-1469-301010,r7381.php?Lang=zh-tw">連結</a></li>
+<li>陽明交大微積分會考考古題：<a href="https://calculus.math.nycu.edu.tw/calculusmath/ch/app/folder/39535">連結</a></li>
+<li>交叉參考（非逐題來源）：朱式幸福 <a href="https://chu246.blogspot.com/2026/09/115_0299116456.html">115 詳解</a>、<a href="https://chu246.blogspot.com/2026/02/114_4.html">114 詳解</a>、<a href="https://chu246.blogspot.com/2024/03/112_23.html">112 詳解</a></li></ul>
+<p>本站：<a href="https://pigon2233.github.io/">pigon2233.github.io</a>　·　儲存庫：<a href="https://github.com/pigon2233/calculus-notes">github.com/pigon2233/calculus-notes</a></p></footer><script>(function(){function o(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.querySelector("details");if(d)d.open=true;el.scrollIntoView();}window.addEventListener("hashchange",o);o();})();</script></body></html>
