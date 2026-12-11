@@ -28,6 +28,31 @@ CSS=open('base.css').read()+r"""
 .kbox h4{margin:0 0 6px;color:#e6edf3}.refs a{margin-right:8px;font-family:ui-monospace,monospace;font-size:.85rem}
 table.idx{border-collapse:collapse;width:100%;margin:10px 0}table.idx td,table.idx th{border:1px solid #30363d;padding:6px 8px;vertical-align:top}
 table.idx th{background:#161b22}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+
+/* collapsible sticky nav */
+.topnav{position:sticky;top:0;z-index:20;background:#010409;border-bottom:1px solid #30363d;padding:0}
+.topnav .bar{display:flex;align-items:center;gap:12px;max-width:1180px;margin:0 auto;padding:7px 28px;min-height:54px;box-sizing:border-box}
+.topnav .brand{display:flex;flex-direction:column;text-decoration:none!important;border:0!important;background:none!important;padding:0!important;min-width:0;flex:0 1 auto}
+.topnav .brand .kicker{font-size:11px;letter-spacing:.11em;color:#3ee089;margin:0;line-height:1.3}
+.topnav .brand strong{display:block;font-size:17px;color:#e6edf3;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topnav .curpage{color:#8b9bab;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid #30363d;padding-left:12px;min-width:0}
+.topnav .navtoggle{margin-left:auto;flex:0 0 auto;cursor:pointer;font:inherit;font-size:14px;color:#e6edf3;background:#161b22;border:1px solid #3ee089;border-radius:20px;padding:6px 14px;line-height:1.3;white-space:nowrap}
+.topnav .navtoggle:hover,.topnav.open .navtoggle{background:#21262d}
+.topnav .navtoggle:focus-visible{outline:2px solid #5eead4;outline-offset:2px}
+.topnav .home{flex:0 0 auto;white-space:nowrap}
+.topnav .menu{border-top:1px solid #30363d;background:#0d1117;max-height:70vh;overflow-y:auto;overscroll-behavior:contain}
+.topnav .menu[hidden]{display:none}
+.topnav .menu .group{display:flex;flex-wrap:wrap;gap:8px;max-width:1180px;margin:0 auto;padding:12px 28px 14px}
+.topnav .menu a[aria-current="page"]{background:#238636;color:#fff;border-color:#238636}
+.prob,[id]{scroll-margin-top:72px}
+/* prevent page-level horizontal overflow: let wide inline math / tables scroll inside their container */
+html,body{max-width:100%;overflow-x:clip}
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
+.katex{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.page table,table.idx{display:block;max-width:100%;overflow-x:auto}
+pre{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.topnav .bar{padding:7px 12px;gap:8px}.topnav .curpage{display:none}.topnav .brand strong{font-size:15px}.topnav .menu .group{padding:10px 12px 12px}.topnav .navtoggle{padding:6px 10px;font-size:13px}}
 .chips a{display:inline-block;margin:3px 6px 3px 0;font-family:ui-monospace,monospace;font-size:.85rem}
 """
 KATEX='''<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
@@ -36,9 +61,13 @@ KATEX='''<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11
  onload="renderMathInElement(document.body,{delimiters:[{left:'\\\\[',right:'\\\\]',display:true},{left:'\\\\(',right:'\\\\)',display:false}],throwOnError:false});"></script>'''
 NAV_PAGES=[("index.html","首頁"),("knowledge.html","知識總覽"),("years.html","依年份／考試")]+[(f"topic-{t}.html",f"{i+1}. {n.split('（')[0]}") for i,(t,n) in enumerate(TOPICS)]+[("ntu.html","台大轉學考"),("nycu.html","交大大會考（進階）")]
 def nav(cur):
+    cur_name=dict(NAV_PAGES).get(cur,"")
     links="".join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{html.escape(n)}</a>' for h,n in NAV_PAGES)
-    return f'''<nav class="topnav" aria-label="本站導覽"><div class="row"><div class="brand"><div class="kicker">CALCULUS NOTES</div><strong>清華生醫院丙組 微積分</strong></div>
-<div class="groups"><div class="group"><span class="glabel">頁面</span>{links}</div></div><div class="ext"><a href="https://pigon2233.github.io/">← 回主頁</a></div></div></nav>'''
+    return f'''<nav class="topnav" aria-label="本站導覽"><div class="bar"><a class="brand" href="index.html"><span class="kicker">CALCULUS NOTES</span><strong>清華生醫院丙組 微積分</strong></a>
+<span class="curpage">{html.escape(cur_name)}</span>
+<button type="button" class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="navmenu"><span class="tl">頁面選單</span> <span class="ar" aria-hidden="true">▾</span></button>
+<a class="home" href="https://pigon2233.github.io/">← 回主頁</a></div>
+<div class="menu" id="navmenu" hidden><div class="group">{links}</div></div></nav>'''
 SOURCES_LI="".join(f'<li>{html.escape(v["label"])}：<a href="{html.escape(v["url"])}">原始來源</a>（{html.escape(v["note"])}）' + (f'；本站備份：<a href="{v["local"]}">PDF</a>' if v["local"] else "") + '</li>' for v in SRC.values())
 FOOT=f'''<footer class="site" id="refs"><h2>聲明與來源</h2><div class="disclaimer">
 <p><strong>免責聲明</strong>：本站是個人整理的學習筆記，僅供教育與自我複習使用，<strong>不是</strong>清華大學、陽明交通大學或任何機構的官方解答。試題著作權屬原出題單位；解答為整理者自行撰寫，可能有誤，請以原卷與官方公告為準。</p>
@@ -51,11 +80,17 @@ FOOT=f'''<footer class="site" id="refs"><h2>聲明與來源</h2><div class="disc
 <li>陽明交大微積分會考考古題：<a href="https://calculus.math.nycu.edu.tw/calculusmath/ch/app/folder/39535">連結</a></li>
 <li>交叉參考（非逐題來源）：朱式幸福 <a href="https://chu246.blogspot.com/2026/09/115_0299116456.html">115 詳解</a>、<a href="https://chu246.blogspot.com/2026/02/114_4.html">114 詳解</a>、<a href="https://chu246.blogspot.com/2024/03/112_23.html">112 詳解</a></li></ul>
 <p>本站：<a href="https://pigon2233.github.io/">pigon2233.github.io</a>　·　儲存庫：<a href="https://github.com/pigon2233/calculus-notes">github.com/pigon2233/calculus-notes</a></p></footer>'''
-SCRIPT='''<script>(function(){function o(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.querySelector("details");if(d)d.open=true;el.scrollIntoView();}window.addEventListener("hashchange",o);o();})();</script>'''
+SCRIPT='''<script>(function(){function o(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.querySelector("details");if(d)d.open=true;el.scrollIntoView();}window.addEventListener("hashchange",o);o();})();
+(function(){var nav=document.querySelector(".topnav"),btn=document.getElementById("navtoggle"),menu=document.getElementById("navmenu");if(!nav||!btn||!menu)return;
+function set(open){menu.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");btn.querySelector(".tl").textContent=open?"收合選單":"頁面選單";btn.querySelector(".ar").textContent=open?"\u25b4":"\u25be";nav.classList.toggle("open",open);}
+btn.addEventListener("click",function(e){e.stopPropagation();set(menu.hidden);});
+document.addEventListener("click",function(e){if(!menu.hidden&&!nav.contains(e.target))set(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){set(false);btn.focus();}});
+menu.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});})();</script>'''
 def wrap(fn,title,body,desc):
     return f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}｜清華丙組微積分筆記</title><meta name="description" content="{html.escape(desc)}">
-<style>{CSS}</style>{KATEX}</head><body>{nav(fn)}<main>{body}</main>{FOOT}{SCRIPT}</body></html>'''
+<style>{CSS}</style><noscript><style>.topnav .menu[hidden]{{display:block}}.topnav .navtoggle{{display:none}}</style></noscript>{KATEX}</head><body>{nav(fn)}<main>{body}</main>{FOOT}{SCRIPT}</body></html>'''
 def src_label(p):
     if p['kind']=='ext': return '<span class="tag ext">延伸練習・自編，非考古題</span>'
     s=SRC[p['src']]
