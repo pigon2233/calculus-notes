@@ -1,10 +1,10 @@
 import html, os, collections
 from common import SRC, TOPICS
 from knowledge import K
-import d_nthu_a,d_nthu_b,d_nthu_c,d_nthu_d,d_nthu_e,d_ext,d_nycu,d_ntu_a,d_ntu_b,d_ntu_c
+import d_nthu_a,d_nthu_b,d_nthu_c,d_nthu_d,d_nthu_e,d_ext,d_nycu,d_ntu_a,d_ntu_b,d_ntu_c,d_ntu_d
 NTHU = d_nthu_a.D+d_nthu_b.D+d_nthu_c.D+d_nthu_d.D+d_nthu_e.D
 EXT = d_ext.D; NYCU = d_nycu.D
-NTU = d_ntu_a.D+d_ntu_b.D+d_ntu_c.D
+NTU = d_ntu_a.D+d_ntu_b.D+d_ntu_c.D+d_ntu_d.D
 ALL = NTHU+NTU+EXT+NYCU
 ids=[p['id'] for p in ALL]; assert len(ids)==len(set(ids)), [i for i in ids if ids.count(i)>1]
 TN=dict(TOPICS)
@@ -102,13 +102,13 @@ body=f'''<header class="hero"><div class="kicker">進階挑戰</div><h1>交大�
 open("nycu.html","w").write(wrap("nycu.html","交大微積分大會考（進階）",body,"陽明交大微積分甲會考 114 學年度題目詳解（進階挑戰）"))
 # ntu page
 secs=""
-for key in ["ntu115","ntu114","ntu113","ntu112","ntu111"]:
+for key in ["ntu115","ntu114","ntu113","ntu112","ntu111","ntu109"]:
     ps=[p for p in NTU if p['src']==key]; sv=SRC[key]
     rowsn="".join(f'<tr><td>{link(p["id"])}</td><td>第 {html.escape(p["q"])} 題</td><td><span class="tag d-{p["diff"]}">{p["diff"]}</span></td><td><a href="{LOC[p["id"]]}">{html.escape(TN[p["topic"]])}</a></td></tr>' for p in ps)
     secs+=f'<section id="{key}"><h2>{html.escape(sv["label"])}</h2><p><a href="{sv["url"]}">原卷 PDF（台大官方）</a> · <a href="{sv["local"]}">本站備份</a> · {len(ps)} 題</p><table class="idx"><tr><th>編號</th><th>題號</th><th>難度</th><th>主題（點入看詳解）</th></tr>{rowsn}</table></section>'
 body=f'''<header class="hero"><div class="kicker">題源</div><h1>台大轉學考 微積分(B)</h1>
-<p>國立臺灣大學轉學生招生考試「微積分(B)」（理工、生農等學系共用）111–115 學年度，共 {len(NTU)} 題。難度大致在清華丙組與交大大會考之間：題型標準、需要完整推導，是補足題量的主力。題目依主題放在各主題頁，下表可直接跳到每一題的詳解。</p>
-<p>來源：<a href="https://exam.lib.ntu.edu.tw/undergra/term/223">國立臺灣大學考古題網・轉學考試題</a>（官方，只提供試題、無解答；詳解為本站自寫）。114 年第 6 題 (a)–(d) 依賴圖形，未收錄。</p>{LEG}</header>{secs}'''
+<p>國立臺灣大學轉學生招生考試「微積分(B)」（理工、生農等學系共用）109、111–115 學年度，共 {len(NTU)} 題。難度大致在清華丙組與交大大會考之間：題型標準、需要完整推導，是補足題量的主力。題目依主題放在各主題頁，下表可直接跳到每一題的詳解。</p>
+<p>來源：<a href="https://exam.lib.ntu.edu.tw/undergra/term/223">國立臺灣大學考古題網・轉學考試題</a>（官方，只提供試題、無解答；詳解為本站自寫）。114 年第 6 題 (a)–(d) 依賴圖形、109 年 PART 2 未收錄。</p>{LEG}</header>{secs}'''
 open("ntu.html","w").write(wrap("ntu.html","台大轉學考 微積分(B)",body,"台大轉學考微積分(B) 111–115 詳解索引"))
 # knowledge overview
 body='<header class="hero"><div class="kicker">相關微積分知識</div><h1>知識總覽</h1><p>每個主題的定義、定理（含條件）、技巧與常見陷阱；每一條都連到用到它的題目。</p></header>'

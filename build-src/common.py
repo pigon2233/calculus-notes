@@ -23,3 +23,4 @@ def E(id,diff,topic,stmt,sol):
 NTUP="https://exam.lib.ntu.edu.tw/sites/default/files/exam//undergra/"
 for _y,_f in [("115","115/115-16.pdf"),("114","114/114-16.pdf"),("113","113/16.pdf"),("112","112/112-17.pdf"),("111","111/111-17.pdf")]:
     SRC["ntu"+_y]=dict(school="台大",year=_y,label=f"台大 {_y} 學年度 轉學生招生考試 微積分(B)",url=NTUP+_f,local=f"pdf/ntu_{_y}.pdf",note="臺灣大學考古題網（官方，exam.lib.ntu.edu.tw）")
+SRC["ntu109"]=dict(school="台大",year="109",label="台大 109 學年度 轉學生招生考試 微積分(B)",url="https://exam.lib.ntu.edu.tw/sites/default/files/exam/undergra/109/109_exam_19.pdf",local="pdf/ntu_109.pdf",note="臺灣大學考古題網（官方，exam.lib.ntu.edu.tw）")
