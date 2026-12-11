@@ -20,3 +20,6 @@ def P(id,src,q,diff,topic,stmt,sol):
     return dict(id=id,src=src,q=q,diff=diff,topic=topic,stmt=stmt,sol=sol,kind="past")
 def E(id,diff,topic,stmt,sol):
     return dict(id=id,src=None,q=None,diff=diff,topic=topic,stmt=stmt,sol=sol,kind="ext")
+NTUP="https://exam.lib.ntu.edu.tw/sites/default/files/exam//undergra/"
+for _y,_f in [("115","115/115-16.pdf"),("114","114/114-16.pdf"),("113","113/16.pdf"),("112","112/112-17.pdf"),("111","111/111-17.pdf")]:
+    SRC["ntu"+_y]=dict(school="台大",year=_y,label=f"台大 {_y} 學年度 轉學生招生考試 微積分(B)",url=NTUP+_f,local=f"pdf/ntu_{_y}.pdf",note="臺灣大學考古題網（官方，exam.lib.ntu.edu.tw）")
